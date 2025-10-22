@@ -1,0 +1,146 @@
+version: '3.8'
+
+services:
+  # FastAPI application
+  ti-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ti-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - S3_SECRET_KEY=${S3_SECRET_KEY}
+      - S3_BUCKET=${S3_BUCKET}
+      - API_KEY=${API_KEY}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - DATAFORSEO_LOGIN=${DATAFORSEO_LOGIN}
+      - DATAFORSEO_PASSWORD=${DATAFORSEO_PASSWORD}
+      - LARAVEL_WEBHOOK_URL=${LARAVEL_WEBHOOK_URL}
+      - ENVIRONMENT=production
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - model-cache:/root/.cache/huggingface
+      - ti-data:/app/data
+    depends_on:
+      ti-db:
+        condition: service_healthy
+      ti-redis:
+        condition: service_healthy
+      ti-minio:
+        condition: service_started
+    restart: always
+    networks:
+      - ti-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Celery worker
+  ti-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ti-worker
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - S3_SECRET_KEY=${S3_SECRET_KEY}
+      - S3_BUCKET=${S3_BUCKET}
+      - API_KEY=${API_KEY}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - DATAFORSEO_LOGIN=${DATAFORSEO_LOGIN}
+      - DATAFORSEO_PASSWORD=${DATAFORSEO_PASSWORD}
+      - LARAVEL_WEBHOOK_URL=${LARAVEL_WEBHOOK_URL}
+      - ENVIRONMENT=production
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - model-cache:/root/.cache/huggingface
+      - ti-data:/app/data
+    depends_on:
+      ti-db:
+        condition: service_healthy
+      ti-redis:
+        condition: service_healthy
+      ti-minio:
+        condition: service_started
+    restart: always
+    networks:
+      - ti-network
+
+  # PostgreSQL with pgvector
+  ti-db:
+    image: ankane/pgvector:v0.5.1
+    container_name: ti-db
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-tiuser}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-tipass}
+      - POSTGRES_DB=${POSTGRES_DB:-ti_db}
+    volumes:
+      - ti-db-data:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - ti-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tiuser} -d ${POSTGRES_DB:-ti_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis
+  ti-redis:
+    image: redis:7-alpine
+    container_name: ti-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - ti-redis-data:/data
+    restart: always
+    networks:
+      - ti-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO (S3-compatible storage)
+  ti-minio:
+    image: minio/minio:latest
+    container_name: ti-minio
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minioadmin}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "9001:9001"
+    volumes:
+      - ti-minio-data:/data
+    restart: always
+    networks:
+      - ti-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+networks:
+  ti-network:
+    driver: bridge
+
+volumes:
+  ti-db-data:
+  ti-redis-data:
+  ti-minio-data:
+  model-cache:
+  ti-data:
