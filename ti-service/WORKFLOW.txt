@@ -1,0 +1,599 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                  TOPICAL INTELLIGENCE MICROSERVICE WORKFLOW                   ║
+║                              Complete Data Flow                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              USER INTERACTION                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────┐
+    │   Browser   │
+    │  (Filament) │
+    └──────┬──────┘
+           │
+           │ 1. User creates TI job
+           │    • Mode: GREENFIELD / BROWNFIELD
+           │    • Seed keyword: "electric vehicles"
+           │    • Options: PAA depth, sources, cluster size
+           │
+           ▼
+    ┌──────────────────────────────────────┐
+    │      Laravel Application              │
+    │  ┌────────────────────────────────┐  │
+    │  │  TIJobResource (Filament)      │  │
+    │  │  • Validate form input         │  │
+    │  │  • Show cost estimate          │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ┌────────────────────────────────┐  │
+    │  │  JobOrchestrator::createJob()  │  │
+    │  │  • Check tenant quota          │  │
+    │  │  • Validate remaining budget   │  │
+    │  │  • Calculate estimated cost    │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ┌────────────────────────────────┐  │
+    │  │  TIClient::createJob()         │  │
+    │  │  • Prepare API payload         │  │
+    │  │  • Add authentication token    │  │
+    │  │  • POST to TI microservice     │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              │ HTTP POST              │
+    │              │ /v1/jobs               │
+    │              │ Bearer: API_KEY        │
+    └──────────────┼────────────────────────┘
+                   │
+                   │ 2. Job creation request
+                   │
+                   ▼
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         FASTAPI MICROSERVICE                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────┐
+    │       FastAPI (main.py)               │
+    │  ┌────────────────────────────────┐  │
+    │  │  POST /v1/jobs endpoint        │  │
+    │  │  • Verify API key              │  │
+    │  │  • Validate request body       │  │
+    │  │  • Generate UUID job ID        │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ┌────────────────────────────────┐  │
+    │  │  Celery Task Queue             │  │
+    │  │  • Enqueue process_ti_job()    │  │
+    │  │  • Store in Redis              │  │
+    │  │  • Return 202 Accepted         │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    └──────────────┼────────────────────────┘
+                   │
+                   │ 3. Job enqueued
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │       Celery Worker                   │
+    │  ┌────────────────────────────────┐  │
+    │  │  process_ti_job() task         │  │
+    │  │  Task ID: 550e8400-...         │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 1: Send Webhook          ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  WebhookSender                 │  │
+    │  │  Event: job.started            │  │
+    │  │  HMAC signature generated      │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              │ Webhook                │
+    │              └────────────────────────┼───────────────┐
+    │                                       │               │
+    │              ┌────────────────────────┼───────────────┘
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 2: Collect Queries       ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  DataForSEOClient              │  │
+    │  │                                │  │
+    │  │  A. SERP for seed keyword      │  │────┐
+    │  │     → 10-20 queries            │  │    │
+    │  │                                │  │    │ DataForSEO API
+    │  │  B. People Also Ask (recursive)│  │    │ (HTTPS)
+    │  │     Depth 1: 5 questions       │  │◄───┤
+    │  │     Depth 2: 25 questions      │  │    │
+    │  │     → 30-50 queries            │  │    │
+    │  │                                │  │    │
+    │  │  C. Related Searches           │  │    │
+    │  │     → 10-30 queries            │  │    │
+    │  │                                │  │    │
+    │  │  D. Autocomplete              │  │    │
+    │  │     → 5-10 queries            │  │    │
+    │  │                                │  │────┘
+    │  │  E. Deduplicate                │  │
+    │  │     → 200-500 unique queries   │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 3: Generate Embeddings   ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  EmbeddingService              │  │
+    │  │                                │  │
+    │  │  Model: mpnet-base-v2          │  │
+    │  │  • Load from cache (~420MB)    │  │
+    │  │  • Encode all queries          │  │
+    │  │  • Normalize L2                │  │
+    │  │  • Output: 768D vectors        │  │
+    │  │                                │  │
+    │  │  Example:                      │  │
+    │  │  "ev charging" →               │  │
+    │  │  [0.234, -0.123, 0.567, ...]   │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 4: Cluster Queries       ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  ClusteringService             │  │
+    │  │                                │  │
+    │  │  A. HDBSCAN Clustering         │  │
+    │  │     min_cluster_size: 6        │  │
+    │  │     metric: euclidean          │  │
+    │  │     → 6-15 clusters            │  │
+    │  │                                │  │
+    │  │  B. Select Representative      │  │
+    │  │     • Calculate centroids      │  │
+    │  │     • Find nearest query       │  │
+    │  │                                │  │
+    │  │  C. Classify Intent            │  │
+    │  │     • informational            │  │
+    │  │     • commercial               │  │
+    │  │     • transactional            │  │
+    │  │     • navigational             │  │
+    │  │                                │  │
+    │  │  D. Assign Content Type        │  │
+    │  │     • pillar (largest)         │  │
+    │  │     • cluster (medium)         │  │
+    │  │     • supporting (small)       │  │
+    │  │                                │  │
+    │  │  Example cluster:              │  │
+    │  │  {                             │  │
+    │  │    "cluster_id": 0,            │  │
+    │  │    "name": "EV Charging",      │  │
+    │  │    "queries": [                │  │
+    │  │      "ev charging stations",   │  │
+    │  │      "home charging install",  │  │
+    │  │      "level 2 charging"        │  │
+    │  │    ],                          │  │
+    │  │    "intent": "informational",  │  │
+    │  │    "type": "pillar"            │  │
+    │  │  }                             │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 5: Generate PageSpecs    ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  PageSpecGenerator             │  │
+    │  │                                │  │
+    │  │  For each cluster:             │  │
+    │  │                                │  │
+    │  │  A. Generate H1                │  │
+    │  │     primary_query.title()      │  │
+    │  │     + context/CTA              │  │
+    │  │                                │  │
+    │  │  B. Generate H2/H3             │  │
+    │  │     Top 8 queries → H2s        │  │
+    │  │     Related queries → H3s      │  │
+    │  │                                │  │
+    │  │  C. Meta Tags                  │  │
+    │  │     Title: 50-60 chars         │  │
+    │  │     Description: 150-160 chars │  │
+    │  │                                │  │
+    │  │  D. Word Count                 │  │
+    │  │     Base: 1000 words           │  │
+    │  │     × cluster size multiplier  │  │
+    │  │     × intent multiplier        │  │
+    │  │     → 800-3000 words           │  │
+    │  │                                │  │
+    │  │  E. Extract Entities           │  │
+    │  │     Capitalized words          │  │
+    │  │     Brand names                │  │
+    │  │                                │  │
+    │  │  F. Extract Questions          │  │
+    │  │     Queries starting with:     │  │
+    │  │     what, why, how, when, etc. │  │
+    │  │                                │  │
+    │  │  G. Content Angle              │  │
+    │  │     Based on intent + type     │  │
+    │  │     e.g., "Complete guide"     │  │
+    │  │                                │  │
+    │  │  H. Schema Suggestion          │  │
+    │  │     Article, Product, HowTo    │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 6: Upload Artifacts      ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  StorageService (MinIO/S3)     │  │
+    │  │                                │  │
+    │  │  A. Information Architecture   │  │────┐
+    │  │     File: ia.json              │  │    │
+    │  │     • Job metadata             │  │    │
+    │  │     • All clusters             │  │    │ S3 Bucket
+    │  │     • Summary stats            │  │    │ "ti-artifacts"
+    │  │                                │  │◄───┤
+    │  │  B. PageSpecs                  │  │    │
+    │  │     File: pagespecs.jsonl      │  │    │
+    │  │     • One spec per line        │  │    │
+    │  │     • JSONL format             │  │    │
+    │  │                                │  │    │
+    │  │  C. Clusters                   │  │    │
+    │  │     File: clusters.json        │  │    │
+    │  │     • Raw cluster data         │  │    │
+    │  │     • For analysis             │  │────┘
+    │  │                                │  │
+    │  │  D. Generate Presigned URLs    │  │
+    │  │     Expiry: 1 hour             │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 7: Calculate Cost        ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  CostCalculator                │  │
+    │  │                                │  │
+    │  │  SERP:         1 × $0.0006     │  │
+    │  │  PAA:         37 × $0.0006     │  │
+    │  │  Related:      5 × $0.0006     │  │
+    │  │  Autocomplete: 1 × $0.0006     │  │
+    │  │  Storage:           $0.001     │  │
+    │  │  ─────────────────────────────  │  │
+    │  │  Total:            $0.0234     │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  STEP 8: Send Webhook          ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  WebhookSender                 │  │
+    │  │                                │  │
+    │  │  Event: job.completed          │  │
+    │  │  Payload:                      │  │
+    │  │  • Job ID                      │  │
+    │  │  • Status: COMPLETE            │  │
+    │  │  • Summary (clusters, pages)   │  │
+    │  │  • Artifact URLs               │  │
+    │  │  • Cost breakdown              │  │
+    │  │  • DataForSEO credits used     │  │
+    │  │                                │  │
+    │  │  HMAC Signature:               │  │
+    │  │  sha256=abc123...              │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    └──────────────┼────────────────────────┘
+                   │
+                   │ 4. Webhook POST
+                   │    X-TI-Signature: sha256=...
+                   │
+                   ▼
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         WEBHOOK PROCESSING                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────┐
+    │      Laravel Application              │
+    │  ┌────────────────────────────────┐  │
+    │  │  TIWebhookController::handle() │  │
+    │  │                                │  │
+    │  │  A. Verify HMAC Signature      │  │
+    │  │     • Read X-TI-Signature      │  │
+    │  │     • Calculate expected       │  │
+    │  │     • Compare using hash_equals│  │
+    │  │     • Reject if mismatch       │  │
+    │  │                                │  │
+    │  │  B. Parse Payload              │  │
+    │  │     • Decode JSON              │  │
+    │  │     • Extract event type       │  │
+    │  │     • Extract job data         │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ╔════════════════════════════════╗  │
+    │  ║  Event: job.completed          ║  │
+    │  ╚════════════════════════════════╝  │
+    │  ┌────────────────────────────────┐  │
+    │  │  handleJobCompleted()          │  │
+    │  │                                │  │
+    │  │  DB::transaction(() => {       │  │
+    │  │                                │  │
+    │  │    A. Update TIJob             │  │
+    │  │       • status = COMPLETE      │  │
+    │  │       • summary = {...}        │  │
+    │  │       • artifacts = [...]      │  │
+    │  │       • actual_cost = 0.0234   │  │
+    │  │       • completed_at = now()   │  │
+    │  │                                │  │
+    │  │    B. Create PageBriefs        │  │
+    │  │       For each PageSpec:       │  │
+    │  │       • TIPageBrief::create()  │  │
+    │  │                                │  │
+    │  │    C. Create TopicClusters     │  │
+    │  │       For each cluster:        │  │
+    │  │       • TITopicCluster::create │  │
+    │  │                                │  │
+    │  │    D. Create CostMetric        │  │
+    │  │       • TICostMetric::create() │  │
+    │  │       • service: dataforseo    │  │
+    │  │       • amount: 0.0234         │  │
+    │  │                                │  │
+    │  │    E. Update Tenant Quota      │  │
+    │  │       quota->incrementUsage()  │  │
+    │  │       • total_spent += cost    │  │
+    │  │       • jobs_count++           │  │
+    │  │       • Update status          │  │
+    │  │         (active/warning/       │  │
+    │  │          exceeded)             │  │
+    │  │  })                            │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    │              ▼                        │
+    │  ┌────────────────────────────────┐  │
+    │  │  Optional: Notifications       │  │
+    │  │  • Email to user               │  │
+    │  │  • Slack notification          │  │
+    │  │  • Queue follow-up tasks       │  │
+    │  └───────────┬────────────────────┘  │
+    │              │                        │
+    └──────────────┼────────────────────────┘
+                   │
+                   │ 5. UI updates (polling)
+                   │
+                   ▼
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          USER SEES RESULTS                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────┐
+    │       Filament UI                     │
+    │  ┌────────────────────────────────┐  │
+    │  │  TI Jobs Table (polling: 10s)  │  │
+    │  │                                │  │
+    │  │  Status: COMPLETE ✅           │  │
+    │  │  Duration: 3m 42s              │  │
+    │  │  Cost: $0.0234                 │  │
+    │  │  Clusters: 8                   │  │
+    │  │  Pages: 18                     │  │
+    │  └────────────────────────────────┘  │
+    │              │                        │
+    │              │ User clicks "View"     │
+    │              ▼                        │
+    │  ┌────────────────────────────────┐  │
+    │  │  Job Detail Page               │  │
+    │  │                                │  │
+    │  │  ┌──────────────────────────┐  │  │
+    │  │  │  Summary Tab             │  │  │
+    │  │  │  • 8 topic clusters      │  │  │
+    │  │  │  • 18 new pages          │  │  │
+    │  │  │  • 0 rewrites            │  │  │
+    │  │  │  • 0 cannibalized        │  │  │
+    │  │  └──────────────────────────┘  │  │
+    │  │                                │  │
+    │  │  ┌──────────────────────────┐  │  │
+    │  │  │  Artifacts Tab           │  │  │
+    │  │  │  📄 ia.json              │  │  │
+    │  │  │  📄 pagespecs.jsonl      │  │  │
+    │  │  │  📄 clusters.json        │  │  │
+    │  │  │  [Download All]          │  │  │
+    │  │  └──────────────────────────┘  │  │
+    │  │                                │  │
+    │  │  ┌──────────────────────────┐  │  │
+    │  │  │  Cost Breakdown Tab      │  │  │
+    │  │  │  DataForSEO:   $0.0228   │  │  │
+    │  │  │  Embeddings:   $0.0000   │  │  │
+    │  │  │  Storage:      $0.0006   │  │  │
+    │  │  │  ─────────────────────── │  │  │
+    │  │  │  Total:        $0.0234   │  │  │
+    │  │  │                          │  │  │
+    │  │  │  Credits Used: 37        │  │  │
+    │  │  └──────────────────────────┘  │  │
+    │  │                                │  │
+    │  │  ┌──────────────────────────┐  │  │
+    │  │  │  PageSpecs Tab (Table)   │  │  │
+    │  │  │                          │  │  │
+    │  │  │  1. EV Charging Stations │  │  │
+    │  │  │     H1: EV Charging...   │  │  │
+    │  │  │     Words: 1500          │  │  │
+    │  │  │     Intent: info         │  │  │
+    │  │  │     [View] [Export]      │  │  │
+    │  │  │                          │  │  │
+    │  │  │  2. Electric Car Types   │  │  │
+    │  │  │     ...                  │  │  │
+    │  │  │                          │  │  │
+    │  │  │  [Export All to CSV]     │  │  │
+    │  │  └──────────────────────────┘  │  │
+    │  └────────────────────────────────┘  │
+    │                                       │
+    └───────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          QUOTA TRACKING                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────┐
+    │  Quota Widget (updates: 30s)          │
+    │                                       │
+    │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   │
+    │  ┃  Monthly Budget              ┃   │
+    │  ┃  $0.02 / $10.00 (0.2%)       ┃   │
+    │  ┃  ▓░░░░░░░░░░░░░░░░░░░░░░░    ┃   │
+    │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   │
+    │                                       │
+    │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   │
+    │  ┃  Jobs This Month             ┃   │
+    │  ┃  1 / 100 (1%)                ┃   │
+    │  ┃  ▓░░░░░░░░░░░░░░░░░░░░░░░    ┃   │
+    │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   │
+    │                                       │
+    │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   │
+    │  ┃  Success Rate                ┃   │
+    │  ┃  100%                        ┃   │
+    │  ┃  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓    ┃   │
+    │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   │
+    └───────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          SYSTEM ARCHITECTURE                                  ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                            DOCKER NETWORK                                  │
+│                                                                            │
+│  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐    │
+│  │   ti-api        │     │   ti-worker     │     │   ti-db         │    │
+│  │   (FastAPI)     │     │   (Celery)      │     │   (PostgreSQL)  │    │
+│  │   Port: 8000    │     │                 │     │   Port: 5433    │    │
+│  │                 │     │                 │     │   + pgvector    │    │
+│  └────────┬────────┘     └────────┬────────┘     └────────┬────────┘    │
+│           │                       │                       │              │
+│           │    ┌─────────────────┴───────────────────────┘              │
+│           │    │                 │                                       │
+│           │    │      ┌──────────┴────────┐      ┌─────────────────┐   │
+│           │    │      │   ti-redis        │      │   ti-minio      │   │
+│           │    │      │   (Task Queue)    │      │   (S3 Storage)  │   │
+│           │    │      │   Port: 6380      │      │   Port: 9000    │   │
+│           │    │      │                   │      │   Port: 9001    │   │
+│           │    │      └───────────────────┘      └─────────────────┘   │
+│           │    │                                                        │
+│           │    └────────────────────────────────────────────────────── │
+│           │                                                             │
+│           │  All services communicate via internal Docker network      │
+│           │  Only API and MinIO console exposed to host                │
+│           │                                                             │
+└───────────┼─────────────────────────────────────────────────────────────┘
+            │
+            │ HTTP (port 8000)
+            │
+┌───────────▼─────────────────────────────────────────────────────────────────┐
+│                            HOST NETWORK                                      │
+│                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                      Laravel Application                             │   │
+│  │                      (Multi-tenant SaaS)                             │   │
+│  │                                                                      │   │
+│  │  Central DB:      tenant_monthly_quotas                             │   │
+│  │  Tenant DBs:      ti_jobs, ti_topic_clusters, ti_page_briefs, ...   │   │
+│  │  Admin Panel:     Filament v3 (TIJobResource)                       │   │
+│  │  Webhook Handler: /webhooks/ti (HMAC verified)                      │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          TIMING BREAKDOWN                                     ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  Job Creation:           < 1 second
+  ├─ Laravel validation:  0.1s
+  ├─ Quota check:         0.05s
+  ├─ HTTP POST:           0.2s
+  └─ Celery enqueue:      0.1s
+
+  Processing:             2-5 minutes
+  ├─ Webhook (started):   1s
+  ├─ Query collection:    30-90s  ← DataForSEO API (network-bound)
+  ├─ Dedupe:              1s
+  ├─ Embeddings:          10-30s  ← Model inference (CPU-bound)
+  ├─ Clustering:          2-5s    ← HDBSCAN (CPU-bound)
+  ├─ PageSpec gen:        5-10s
+  ├─ Upload artifacts:    2-5s    ← S3 upload (network-bound)
+  ├─ Cost calc:           0.1s
+  └─ Webhook (completed): 1s
+
+  Total:                  2-6 minutes (typical: 3-4 minutes)
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          DATA SIZES                                           ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  Queries collected:      200-500 unique queries
+  Embeddings:             200-500 vectors × 768 dimensions × 4 bytes
+                          = 0.6-1.5 MB
+
+  Clusters:               6-15 topic clusters
+  PageSpecs:              6-15 content briefs
+
+  Artifacts:
+  ├─ ia.json:             50-100 KB
+  ├─ pagespecs.jsonl:     20-50 KB
+  └─ clusters.json:       30-70 KB
+  Total per job:          100-220 KB (~0.1-0.2 MB)
+
+  Database storage:
+  ├─ TIJob:               ~2 KB
+  ├─ TITopicCluster:      ~5 KB × 10 clusters = 50 KB
+  ├─ TIPageBrief:         ~3 KB × 15 specs = 45 KB
+  └─ TICostMetric:        ~1 KB × 5 services = 5 KB
+  Total per job:          ~102 KB
+
+  1,000 jobs:             ~100 MB (database + artifacts)
+  10,000 jobs:            ~1 GB (database + artifacts)
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          ERROR HANDLING                                       ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  DataForSEO API Error:
+    → Celery task fails
+    → on_failure() sends job.failed webhook
+    → Laravel marks job as FAILED
+    → User sees error message in Filament
+    → Retry button available
+
+  Webhook Delivery Failure:
+    → Exponential backoff (3 retries)
+    → If all fail, logged in worker
+    → Job completes but Laravel not notified
+    → User can check /v1/jobs/{id} endpoint
+
+  Quota Exceeded:
+    → Pre-flight check blocks job creation
+    → User sees error in Filament
+    → Status widget shows "Exceeded" badge
+    → Admin receives email notification
+
+  Model Loading Failure:
+    → First job may timeout
+    → Model download takes 1-3 minutes
+    → Cached for subsequent jobs
+    → Pre-download recommended in Dockerfile
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            END OF WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════

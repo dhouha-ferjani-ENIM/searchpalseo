@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database with pgvector
+  ti-db:
+    image: ankane/pgvector:v0.5.1
+    container_name: ti-db
+    environment:
+      POSTGRES_USER: tiuser
+      POSTGRES_PASSWORD: tipass
+      POSTGRES_DB: ti_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ti-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tiuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for Celery
+  ti-redis:
+    image: redis:7-alpine
+    container_name: ti-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO S3-compatible storage
+  ti-minio:
+    image: minio/minio:latest
+    container_name: ti-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ti-minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI application
+  ti-api:
+    image: python:3.11-slim
+    container_name: ti-api
+    working_dir: /app
+    command: >
+      sh -c "
+      pip install --no-cache-dir fastapi==0.109.0 uvicorn[standard]==0.27.0 httpx==0.26.0 celery==5.3.6 redis==5.0.1 python-dotenv==1.0.0 pydantic==2.5.3 pydantic-settings==2.1.0 requests==2.31.0 beautifulsoup4==4.12.3 minio==7.2.3 numpy scipy scikit-learn sentence-transformers psycopg2-binary sqlalchemy &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./.env:/app/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      ti-db:
+        condition: service_healthy
+      ti-redis:
+        condition: service_healthy
+      ti-minio:
+        condition: service_healthy
+
+  # Celery Worker (with ML packages)
+  ti-worker:
+    image: python:3.11-slim
+    container_name: ti-worker
+    working_dir: /app
+    command: >
+      sh -c "
+      pip install --no-cache-dir fastapi==0.109.0 celery==5.3.6 redis==5.0.1 httpx==0.26.0 python-dotenv==1.0.0 pydantic==2.5.3 pydantic-settings==2.1.0 requests==2.31.0 beautifulsoup4==4.12.3 minio==7.2.3 numpy scipy scikit-learn sentence-transformers &&
+      celery -A app.workers.celery_app worker --loglevel=info
+      "
+    volumes:
+      - ./app:/app/app
+      - ./.env:/app/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      ti-db:
+        condition: service_healthy
+      ti-redis:
+        condition: service_healthy
+      ti-minio:
+        condition: service_healthy
+
+volumes:
+  ti-db-data:
+  ti-minio-data:
+
+networks:
+  default:
+    name: ti-network

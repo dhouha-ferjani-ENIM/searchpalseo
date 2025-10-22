@@ -1,0 +1,120 @@
+version: '3.8'
+
+services:
+  # FastAPI application
+  ti-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ti-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://tiuser:tipass@ti-db:5432/ti_db
+      - REDIS_URL=redis://ti-redis:6379/0
+      - S3_ENDPOINT=http://ti-minio:9000
+      - S3_ACCESS_KEY=minioadmin
+      - S3_SECRET_KEY=minioadmin
+      - S3_BUCKET=ti-artifacts
+      - API_KEY=${TI_API_KEY}
+      - WEBHOOK_SECRET=${TI_WEBHOOK_SECRET}
+      - DATAFORSEO_LOGIN=${DATAFORSEO_LOGIN}
+      - DATAFORSEO_PASSWORD=${DATAFORSEO_PASSWORD}
+      - LARAVEL_WEBHOOK_URL=${LARAVEL_WEBHOOK_URL:-http://host.docker.internal:8000/webhooks/ti}
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - model-cache:/root/.cache/huggingface
+    depends_on:
+      - ti-db
+      - ti-redis
+      - ti-minio
+    restart: unless-stopped
+    networks:
+      - ti-network
+
+  # Celery worker
+  ti-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ti-worker
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
+    environment:
+      - DATABASE_URL=postgresql://tiuser:tipass@ti-db:5432/ti_db
+      - REDIS_URL=redis://ti-redis:6379/0
+      - S3_ENDPOINT=http://ti-minio:9000
+      - S3_ACCESS_KEY=minioadmin
+      - S3_SECRET_KEY=minioadmin
+      - S3_BUCKET=ti-artifacts
+      - API_KEY=${TI_API_KEY}
+      - WEBHOOK_SECRET=${TI_WEBHOOK_SECRET}
+      - DATAFORSEO_LOGIN=${DATAFORSEO_LOGIN}
+      - DATAFORSEO_PASSWORD=${DATAFORSEO_PASSWORD}
+      - LARAVEL_WEBHOOK_URL=${LARAVEL_WEBHOOK_URL:-http://host.docker.internal:8000/webhooks/ti}
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - model-cache:/root/.cache/huggingface
+    depends_on:
+      - ti-db
+      - ti-redis
+      - ti-minio
+    restart: unless-stopped
+    networks:
+      - ti-network
+
+  # PostgreSQL with pgvector
+  ti-db:
+    image: ankane/pgvector:v0.5.1
+    container_name: ti-db
+    environment:
+      - POSTGRES_USER=tiuser
+      - POSTGRES_PASSWORD=tipass
+      - POSTGRES_DB=ti_db
+    volumes:
+      - ti-db-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+    networks:
+      - ti-network
+
+  # Redis
+  ti-redis:
+    image: redis:7-alpine
+    container_name: ti-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - ti-redis-data:/data
+    restart: unless-stopped
+    networks:
+      - ti-network
+
+  # MinIO (S3-compatible storage)
+  ti-minio:
+    image: minio/minio:latest
+    container_name: ti-minio
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ti-minio-data:/data
+    restart: unless-stopped
+    networks:
+      - ti-network
+
+networks:
+  ti-network:
+    driver: bridge
+
+volumes:
+  ti-db-data:
+  ti-redis-data:
+  ti-minio-data:
+  model-cache:
