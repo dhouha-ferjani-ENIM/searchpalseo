@@ -1,10 +1,52 @@
 """DataForSEO API client"""
 import httpx
 import logging
+import json
 from typing import List, Dict, Any, Optional
 from base64 import b64encode
 
 logger = logging.getLogger(__name__)
+
+
+# DataForSEO location codes mapping
+LOCATION_CODES = {
+    # North America
+    'US': 2840,
+    'CA': 2124,
+    'MX': 2484,
+
+    # Europe
+    'GB': 2826,
+    'FR': 2250,
+    'DE': 2276,
+    'ES': 2724,
+    'IT': 2380,
+
+    # MENA Region
+    'TN': 2788,  # Tunisia
+    'MA': 2504,  # Morocco
+    'DZ': 2012,  # Algeria
+    'EG': 2818,  # Egypt
+    'SA': 2682,  # Saudi Arabia
+    'AE': 2784,  # UAE
+
+    # Other
+    'AU': 2036,  # Australia
+    'IN': 2356,  # India
+    'BR': 2076,  # Brazil
+}
+
+
+def get_location_code(geo: str) -> int:
+    """Convert 2-letter country code to DataForSEO location code"""
+    if geo is None:
+        logger.warning("No location code provided, defaulting to US")
+        return 2840
+    code = LOCATION_CODES.get(geo.upper())
+    if code is None:
+        logger.warning(f"Unknown location code '{geo}', defaulting to US")
+        return 2840
+    return code
 
 
 class DataForSEOClient:
@@ -32,7 +74,21 @@ class DataForSEOClient:
                     timeout=120.0
                 )
                 response.raise_for_status()
-                result = response.json()
+
+                # === RAW RESPONSE DEBUG ===
+                logger.info("=== RAW RESPONSE DEBUG ===")
+                logger.info(f"Endpoint: {endpoint}")
+                logger.info(f"Status: {response.status_code}")
+                logger.info(f"Response length: {len(response.text)}")
+                logger.info(f"First 500 chars: {response.text[:500]}")
+                try:
+                    result = response.json()
+                    logger.info(f"JSON keys: {result.keys() if isinstance(result, dict) else 'not a dict'}")
+                    logger.info(f"Full response: {json.dumps(result, indent=2)[:2000]}")
+                except Exception as e:
+                    logger.error(f"JSON parse error: {e}")
+                    result = {}
+                logger.info("=== END DEBUG ===")
 
                 # Track credits used
                 if result.get('cost'):
@@ -65,7 +121,7 @@ class DataForSEOClient:
         """
         data = [{
             "keyword": keyword,
-            "location_name": location,
+            "location_code": get_location_code(location),
             "language_code": language,
             "depth": depth
         }]
@@ -99,13 +155,16 @@ class DataForSEOClient:
                 items = tasks[0]['result'][0].get('items', [])
                 for item in items:
                     if item.get('type') == 'people_also_ask':
+                        logger.info(f"[DEBUG] PAA item found for '{keyword}'")
+                        logger.info(f"[DEBUG] PAA items count: {len(item.get('items', []))}")
                         for paa_item in item.get('items', []):
                             question = paa_item.get('title')
                             if question:
                                 paa_questions.append(question)
         except Exception as e:
-            logger.warning(f"Error extracting PAA: {e}")
+            logger.error(f"Error extracting PAA: {e}", exc_info=True)
 
+        logger.info(f"[DEBUG] Total PAA questions extracted: {len(paa_questions)}")
         return paa_questions
 
     async def get_related_searches(
@@ -134,13 +193,28 @@ class DataForSEOClient:
                 items = tasks[0]['result'][0].get('items', [])
                 for item in items:
                     if item.get('type') == 'related_searches':
-                        for related in item.get('items', []):
-                            query = related.get('title')
-                            if query:
-                                related_searches.append(query)
-        except Exception as e:
-            logger.warning(f"Error extracting related searches: {e}")
+                        # DEBUG LOGGING: Capture actual structure
+                        logger.info(f"[DEBUG] Related searches item found for '{keyword}'")
+                        logger.info(f"[DEBUG] Item keys: {item.keys()}")
+                        logger.info(f"[DEBUG] Items array type: {type(item.get('items'))}")
+                        logger.info(f"[DEBUG] Items array length: {len(item.get('items', []))}")
 
+                        for idx, related in enumerate(item.get('items', [])):
+                            # DataForSEO API returns plain strings for related searches
+                            # Verified with live API tests on 2025-11-12
+                            if isinstance(related, str):
+                                logger.debug(f"[DEBUG] Related item #{idx}: {related}")
+                                related_searches.append(related)
+                            else:
+                                # Unexpected type - log warning for investigation
+                                logger.warning(
+                                    f"[DEBUG] Unexpected related_searches item type: {type(related).__name__}, "
+                                    f"value: {related}. Expected string."
+                                )
+        except Exception as e:
+            logger.error(f"Error extracting related searches: {e}", exc_info=True)
+
+        logger.info(f"[DEBUG] Total related searches extracted: {len(related_searches)}")
         return related_searches
 
     async def get_autocomplete(
@@ -162,7 +236,7 @@ class DataForSEOClient:
         """
         data = [{
             "keyword": keyword,
-            "location_name": location,
+            "location_code": get_location_code(location),
             "language_code": language
         }]
 
@@ -173,12 +247,14 @@ class DataForSEOClient:
             tasks = result.get('tasks', [])
             if tasks and tasks[0].get('result'):
                 result_items = tasks[0]['result'][0].get('items', [])
+                logger.info(f"[DEBUG] Autocomplete items count for '{keyword}': {len(result_items)}")
                 for item in result_items:
                     if item.get('suggestion'):
                         suggestions.append(item['suggestion'])
         except Exception as e:
-            logger.warning(f"Error extracting autocomplete: {e}")
+            logger.error(f"Error extracting autocomplete: {e}", exc_info=True)
 
+        logger.info(f"[DEBUG] Total autocomplete suggestions extracted: {len(suggestions)}")
         return suggestions
 
     async def collect_all_queries(

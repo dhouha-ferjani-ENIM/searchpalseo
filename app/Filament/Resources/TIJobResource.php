@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\TIJobResource\Pages;
+use App\Filament\Resources\TIJobResource\RelationManagers;
 use App\Models\TIJob;
 use App\Models\Website;
 use App\Services\TopicalIntelligence\JobOrchestrator;
@@ -426,7 +427,8 @@ class TIJobResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\ClustersRelationManager::class,
+            RelationManagers\PageBriefsRelationManager::class,
         ];
     }
 

@@ -39,7 +39,12 @@ class CallbackTask(Task):
         }
 
         # Send webhook asynchronously
-        asyncio.run(self._send_webhook(webhook_payload))
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            loop.run_until_complete(self._send_webhook(webhook_payload))
+        finally:
+            loop.close()
 
     async def _send_webhook(self, payload: Dict[str, Any]):
         """Send webhook helper"""
@@ -72,7 +77,12 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
 
     try:
         # Send job.started webhook
-        asyncio.run(_send_started_webhook(job_id, job_request))
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            loop.run_until_complete(_send_started_webhook(job_id, job_request))
+        finally:
+            loop.close()
 
         # Extract job configuration
         mode = job_request['mode']
@@ -91,15 +101,21 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
             settings.dataforseo_password
         )
 
-        all_queries = asyncio.run(
-            dataforseo_client.collect_all_queries(
-                seed_keyword=seed_keyword,
-                location=location,
-                language=language,
-                paa_depth=options.get('paaDepth', 2),
-                sources=options.get('sources', ['paa', 'related', 'autocomplete'])
+        # Fix for Windows/Celery: Create new event loop instead of asyncio.run()
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            all_queries = loop.run_until_complete(
+                dataforseo_client.collect_all_queries(
+                    seed_keyword=seed_keyword,
+                    location=location,
+                    language=language,
+                    paa_depth=options.get('paaDepth', 2),
+                    sources=options.get('sources', ['paa', 'related', 'autocomplete'])
+                )
             )
-        )
+        finally:
+            loop.close()
 
         # Track DataForSEO costs
         cost_calc.add_serp_call(1)  # Initial SERP
@@ -198,7 +214,12 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
             'metadata': job_request.get('metadata', {})
         }
 
-        asyncio.run(_send_webhook(webhook_payload))
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            loop.run_until_complete(_send_webhook(webhook_payload))
+        finally:
+            loop.close()
 
         logger.info(f"Job {job_id} completed successfully. Cost: ${total_cost}")
 

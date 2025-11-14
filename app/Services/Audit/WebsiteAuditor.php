@@ -4,9 +4,7 @@ namespace App\Services\Audit;
 
 use App\Models\SeoIssue;
 use App\Models\Website;
-use App\Services\Platform\WordPressClient;
-use App\Services\Platform\WooCommerceClient;
-use App\Services\Platform\ShopifyClient;
+use App\Services\Platform\PlatformClientFactory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\DomCrawler\Crawler;
@@ -24,16 +22,12 @@ class WebsiteAuditor
     {
         Log::info('WebsiteAuditor: Starting audit', ['website_id' => $website->id]);
 
-        // Choose audit method based on platform and credentials
-        if ($website->connection_verified) {
-            return $this->auditWithPlatformAPI($website);
-        } else {
-            return $this->auditWithCrawler($website);
-        }
+        // Use PlatformClientFactory to get mock posts
+        return $this->auditWithPlatformAPI($website);
     }
 
     /**
-     * Audit using platform API (WordPress, WooCommerce, Shopify)
+     * Audit using platform API (uses MockPlatformClient for MVP)
      */
     protected function auditWithPlatformAPI(Website $website): array
     {
@@ -42,48 +36,118 @@ class WebsiteAuditor
             'platform' => $website->type,
         ]);
 
-        return match ($website->type) {
-            'wordpress' => $this->auditWordPress($website),
-            'woocommerce' => $this->auditWooCommerce($website),
-            'shopify' => $this->auditShopify($website),
-            default => $this->auditWithCrawler($website),
-        };
-    }
-
-    /**
-     * Audit WordPress site using REST API
-     */
-    protected function auditWordPress(Website $website): array
-    {
         try {
-            $client = new WordPressClient($website);
+            $client = PlatformClientFactory::make($website);
 
-            // Fetch all posts and pages
-            $posts = $client->getAllPosts();
-            $pages = $client->getAllPages();
+            // Fetch posts (will be mock data)
+            $posts = $client->getPosts(limit: 50);
+            $this->totalPages = count($posts);
 
-            $allContent = array_merge($posts, $pages);
-            $this->totalPages = count($allContent);
-
-            Log::info('WordPress content fetched', [
+            Log::info('Platform content fetched', [
                 'posts' => count($posts),
-                'pages' => count($pages),
                 'total' => $this->totalPages,
             ]);
 
             // Analyze each piece of content
-            foreach ($allContent as $content) {
-                $this->analyzeWordPressContent($website, $content);
+            foreach ($posts as $post) {
+                $this->analyzePost($website, $post);
                 $this->pagesAudited++;
             }
 
             return $this->getAuditResults();
         } catch (\Exception $e) {
-            Log::error('WordPress audit failed, falling back to crawler', [
+            Log::error('Platform audit failed', [
                 'error' => $e->getMessage(),
             ]);
 
-            return $this->auditWithCrawler($website);
+            throw $e;
+        }
+    }
+
+    /**
+     * Analyze a single post for SEO issues
+     */
+    protected function analyzePost(Website $website, $post): void
+    {
+        // Check 1: Title length
+        $titleLength = strlen($post->title);
+        if ($titleLength < 30 || $titleLength > 60) {
+            SeoIssue::create([
+                'website_id' => $website->id,
+                'issue_type' => 'title_length',
+                'severity' => $titleLength < 30 ? 'warning' : 'info',
+                'title' => "Title length issue: {$post->title}",
+                'description' => "Ideal title length is 30-60 characters. Current: {$titleLength} characters. " .
+                               ($titleLength < 30 ? "Title is too short and may not be descriptive enough." : "Title is too long and may be truncated in search results."),
+                'recommendation' => $titleLength < 30
+                    ? "Expand the title to include more descriptive keywords while staying under 60 characters."
+                    : "Shorten the title to 30-60 characters, keeping the most important keywords at the beginning.",
+                'page_url' => $post->url,
+                'status' => 'open',
+                'category' => 'meta',
+            ]);
+        }
+
+        // Check 2: Meta description
+        if (empty($post->meta_description)) {
+            SeoIssue::create([
+                'website_id' => $website->id,
+                'issue_type' => 'missing_meta_description',
+                'severity' => 'critical',
+                'title' => "Missing meta description",
+                'description' => "This page doesn't have a meta description. Meta descriptions help search engines understand your content and improve click-through rates. Add a compelling 150-160 character description.",
+                'recommendation' => "Write a compelling meta description that summarizes the page content in 120-160 characters. Include your target keywords naturally and create a clear call-to-action to improve click-through rates.",
+                'page_url' => $post->url,
+                'status' => 'open',
+                'category' => 'meta',
+            ]);
+        } elseif (strlen($post->meta_description) < 120 || strlen($post->meta_description) > 160) {
+            $metaLength = strlen($post->meta_description);
+            SeoIssue::create([
+                'website_id' => $website->id,
+                'issue_type' => 'meta_description_length',
+                'severity' => 'warning',
+                'title' => "Meta description length issue",
+                'description' => "Meta description should be 120-160 characters. Current: {$metaLength} characters. " .
+                               ($metaLength < 120 ? "Too short - not utilizing full preview space." : "Too long - will be truncated in search results."),
+                'recommendation' => $metaLength < 120
+                    ? "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page."
+                    : "Trim the meta description to 160 characters or less. Focus on the most important information and include keywords near the beginning.",
+                'page_url' => $post->url,
+                'status' => 'open',
+                'category' => 'meta',
+            ]);
+        }
+
+        // Check 3: Image alt text
+        if (!empty($post->featured_image) && empty($post->featured_image_alt)) {
+            SeoIssue::create([
+                'website_id' => $website->id,
+                'issue_type' => 'missing_image_alt',
+                'severity' => 'warning',
+                'title' => "Featured image missing alt text",
+                'description' => "The featured image doesn't have alt text. Alt text improves accessibility and helps search engines understand your images. Add descriptive alt text that explains what's in the image.",
+                'recommendation' => "Add descriptive alt text to your featured image. Describe what's in the image in 10-15 words, incorporating relevant keywords naturally. Good alt text helps both screen readers and search engines.",
+                'page_url' => $post->url,
+                'status' => 'open',
+                'category' => 'technical',
+            ]);
+        }
+
+        // Check 4: Content length
+        $contentLength = strlen($post->content);
+        if ($contentLength < 300) {
+            SeoIssue::create([
+                'website_id' => $website->id,
+                'issue_type' => 'thin_content',
+                'severity' => 'critical',
+                'title' => "Thin content detected",
+                'description' => "This page has only {$contentLength} characters of content. Search engines prefer comprehensive content (at least 300 words). Consider expanding this content with more valuable information.",
+                'recommendation' => "Expand this content to at least 300 words (ideally 500-1000+ for competitive topics). Add more details, examples, explanations, and actionable information that provides value to readers.",
+                'page_url' => $post->url,
+                'status' => 'open',
+                'category' => 'content',
+            ]);
         }
     }
 

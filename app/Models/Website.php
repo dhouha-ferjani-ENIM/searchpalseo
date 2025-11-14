@@ -2,19 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Website extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'name',
         'slug',
         'url',
         'type',
+        'platform',
         'sitemap_url',
         'robots_txt_url',
         'gsc_property_id',
@@ -32,6 +34,7 @@ class Website extends Model
         'total_issues',
         'status',
         // Platform credentials
+        'platform_credentials',
         'wp_rest_url',
         'wp_username',
         'wp_app_password',
@@ -57,6 +60,7 @@ class Website extends Model
 
     protected $casts = [
         'target_languages' => 'array',
+        'platform_credentials' => 'array',
         'crawl_enabled' => 'boolean',
         'max_pages_to_crawl' => 'integer',
         'last_crawled_at' => 'datetime',

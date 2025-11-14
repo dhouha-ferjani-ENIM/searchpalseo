@@ -64,6 +64,14 @@ class TIJob extends Model
         return $this->hasMany(TITopicCluster::class, 'ti_job_id');
     }
 
+    /**
+     * Alias for topicClusters() - used by Filament RelationManager
+     */
+    public function clusters(): HasMany
+    {
+        return $this->topicClusters();
+    }
+
     public function pageBriefs(): HasMany
     {
         return $this->hasMany(TIPageBrief::class, 'ti_job_id');

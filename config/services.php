@@ -50,4 +50,10 @@ return [
         'api_url' => 'https://api.dataforseo.com',
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect_uri' => env('GOOGLE_REDIRECT_URI', env('APP_URL').'/admin/integrations/google/callback'),
+    ],
+
 ];
