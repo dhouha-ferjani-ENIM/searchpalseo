@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\GenerateContentJob;
 use App\Models\TIJob;
 use App\Models\TenantMonthlyQuota;
 use App\Services\TopicalIntelligence\TIClient;
@@ -142,6 +143,18 @@ class TIWebhookController extends Controller
 
             // Persist clusters and page briefs to database
             $this->persistJobData($job);
+
+            // Dispatch content generation jobs for each page brief
+            $pageBriefs = \App\Models\TIPageBrief::where('ti_job_id', $job->id)->get();
+
+            foreach ($pageBriefs as $pageBrief) {
+                GenerateContentJob::dispatch($job->id, $pageBrief->id);
+            }
+
+            Log::info('Content generation jobs dispatched', [
+                'job_id' => $job->id,
+                'page_briefs_count' => $pageBriefs->count(),
+            ]);
 
             // Update tenant monthly quota
             $tenantId = $data['metadata']['tenant_id'] ?? tenant('id');

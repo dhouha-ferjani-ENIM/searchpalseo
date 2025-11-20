@@ -1,0 +1,42 @@
+{
+    "total_keywords": 10,
+    "total_rankings": 20,
+    "by_device": {
+        "desktop": {
+            "count": 10,
+            "avg_position": 12.26,
+            "total_clicks": 742,
+            "total_impressions": 16823,
+            "avg_ctr": "4.41%"
+        },
+        "mobile": {
+            "count": 10,
+            "avg_position": 12.76,
+            "total_clicks": 573,
+            "total_impressions": 14021,
+            "avg_ctr": "4.09%"
+        }
+    },
+    "top_keywords": [
+        {
+            "keyword": "keyword research tools",
+            "search_volume": 5975
+        },
+        {
+            "keyword": "link building guide",
+            "search_volume": 5805
+        },
+        {
+            "keyword": "local seo checklist",
+            "search_volume": 4118
+        },
+        {
+            "keyword": "content marketing strategy",
+            "search_volume": 3960
+        },
+        {
+            "keyword": "wordpress seo tips",
+            "search_volume": 3366
+        }
+    ]
+}

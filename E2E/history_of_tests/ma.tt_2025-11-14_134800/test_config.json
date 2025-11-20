@@ -1,0 +1,14 @@
+{
+    "test_id": "ma.tt_2025-11-14_134800",
+    "tenant_id": "matt-test",
+    "website_url": "https://ma.tt",
+    "website_name": "Matt Mullenweg Blog",
+    "test_timestamp": "2025-11-14T14:07:40+00:00",
+    "environment": "local",
+    "debug_mode": true,
+    "database": "sqlite",
+    "posts_fetched": 10,
+    "issues_found": 108,
+    "test_duration": "7.16s",
+    "api_endpoint": "https://ma.tt/wp-json/wp/v2"
+}

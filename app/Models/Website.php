@@ -92,4 +92,9 @@ class Website extends Model
     {
         return $this->hasMany(ActionItem::class);
     }
+
+    public function pages(): HasMany
+    {
+        return $this->hasMany(Page::class);
+    }
 }

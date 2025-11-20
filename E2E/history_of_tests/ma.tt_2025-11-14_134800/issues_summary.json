@@ -1,0 +1,137 @@
+{
+    "total": 108,
+    "by_severity": {
+        "warning": 60,
+        "critical": 43,
+        "info": 5
+    },
+    "by_type": {
+        "meta_description_length": 41,
+        "thin_content": 34,
+        "title_length": 15,
+        "missing_image_alt": 9,
+        "missing_meta_description": 9
+    },
+    "top_issues": [
+        {
+            "id": 2053,
+            "issue_type": "meta_description_length",
+            "severity": "warning",
+            "title": "Meta description length issue",
+            "description": "Meta description should be 120-160 characters. Current: 85 characters. Too short - not utilizing full preview space.",
+            "recommendation": "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page.",
+            "page_url": "https://ma.tt/post-1",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2054,
+            "issue_type": "meta_description_length",
+            "severity": "warning",
+            "title": "Meta description length issue",
+            "description": "Meta description should be 120-160 characters. Current: 80 characters. Too short - not utilizing full preview space.",
+            "recommendation": "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page.",
+            "page_url": "https://ma.tt/post-2",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2055,
+            "issue_type": "thin_content",
+            "severity": "critical",
+            "title": "Thin content detected",
+            "description": "This page has only 253 characters of content. Search engines prefer comprehensive content (at least 300 words). Consider expanding this content with more valuable information.",
+            "recommendation": "Expand this content to at least 300 words (ideally 500-1000+ for competitive topics). Add more details, examples, explanations, and actionable information that provides value to readers.",
+            "page_url": "https://ma.tt/post-2",
+            "status": "open",
+            "category": "content",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2056,
+            "issue_type": "meta_description_length",
+            "severity": "warning",
+            "title": "Meta description length issue",
+            "description": "Meta description should be 120-160 characters. Current: 80 characters. Too short - not utilizing full preview space.",
+            "recommendation": "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page.",
+            "page_url": "https://ma.tt/post-3",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2057,
+            "issue_type": "title_length",
+            "severity": "warning",
+            "title": "Title length issue: Best Clean Beauty Br",
+            "description": "Ideal title length is 30-60 characters. Current: 20 characters. Title is too short and may not be descriptive enough.",
+            "recommendation": "Expand the title to include more descriptive keywords while staying under 60 characters.",
+            "page_url": "https://ma.tt/post-4",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2058,
+            "issue_type": "meta_description_length",
+            "severity": "warning",
+            "title": "Meta description length issue",
+            "description": "Meta description should be 120-160 characters. Current: 80 characters. Too short - not utilizing full preview space.",
+            "recommendation": "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page.",
+            "page_url": "https://ma.tt/post-4",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2059,
+            "issue_type": "missing_image_alt",
+            "severity": "warning",
+            "title": "Featured image missing alt text",
+            "description": "The featured image doesn't have alt text. Alt text improves accessibility and helps search engines understand your images. Add descriptive alt text that explains what's in the image.",
+            "recommendation": "Add descriptive alt text to your featured image. Describe what's in the image in 10-15 words, incorporating relevant keywords naturally. Good alt text helps both screen readers and search engines.",
+            "page_url": "https://ma.tt/post-4",
+            "status": "open",
+            "category": "technical",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2060,
+            "issue_type": "thin_content",
+            "severity": "critical",
+            "title": "Thin content detected",
+            "description": "This page has only 253 characters of content. Search engines prefer comprehensive content (at least 300 words). Consider expanding this content with more valuable information.",
+            "recommendation": "Expand this content to at least 300 words (ideally 500-1000+ for competitive topics). Add more details, examples, explanations, and actionable information that provides value to readers.",
+            "page_url": "https://ma.tt/post-4",
+            "status": "open",
+            "category": "content",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2061,
+            "issue_type": "meta_description_length",
+            "severity": "warning",
+            "title": "Meta description length issue",
+            "description": "Meta description should be 120-160 characters. Current: 78 characters. Too short - not utilizing full preview space.",
+            "recommendation": "Expand the meta description to 120-160 characters by adding more details about what readers will learn from this page.",
+            "page_url": "https://ma.tt/post-5",
+            "status": "open",
+            "category": "meta",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        },
+        {
+            "id": 2062,
+            "issue_type": "thin_content",
+            "severity": "critical",
+            "title": "Thin content detected",
+            "description": "This page has only 241 characters of content. Search engines prefer comprehensive content (at least 300 words). Consider expanding this content with more valuable information.",
+            "recommendation": "Expand this content to at least 300 words (ideally 500-1000+ for competitive topics). Add more details, examples, explanations, and actionable information that provides value to readers.",
+            "page_url": "https://ma.tt/post-5",
+            "status": "open",
+            "category": "content",
+            "detected_at": "2025-11-14T13:56:51+00:00"
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "test_metadata": {
+        "tenant_id": "gsc-test-1763131976",
+        "test_date": "2025-11-14T14:53:27+00:00",
+        "website_tested": "https://example.com"
+    },
+    "statistics": {
+        "websites": 20,
+        "pages": 30,
+        "page_content": 30,
+        "seo_issues": 2160
+    },
+    "website": {
+        "id": 20,
+        "name": "Example.com Test Site",
+        "url": "https://example.com",
+        "type": "content",
+        "seo_health_score": 0,
+        "total_pages": 0,
+        "total_issues": 0,
+        "business_context": null,
+        "target_audience": null,
+        "seo_goals": null
+    },
+    "sample_page": {
+        "id": 1,
+        "website_id": 17,
+        "url": "https://ma.tt/2025/11/kanyes-back/",
+        "title": "Kanye&#8217;s Back",
+        "meta_description": "In case you missed it, Kanye has started apologizing for the event he went through. I didn&#8217;t comment on it publicly when it happened because it seemed so...",
+        "h1": null,
+        "word_count": 211,
+        "language": "en",
+        "page_type": "blog",
+        "last_crawled_at": "2025-11-14T13:53:35.000000Z",
+        "last_modified_at": "2025-11-14T00:59:55.000000Z",
+        "status_code": 200,
+        "seo_score": null,
+        "content_hash": "d5078a05e7eed771ac4f3fc64ddc46f0",
+        "created_at": "2025-11-14T13:53:35.000000Z",
+        "updated_at": "2025-11-14T13:53:35.000000Z",
+        "content": {
+            "id": 1,
+            "page_id": 1,
+            "raw_html": "<div class='__iawmlf-post-loop-links' style='display:none;' data-iawmlf-post-links='[{&quot;id&quot;:9765,&quot;href&quot;:&quot;https:\\/\\/www.youtube.com\\/watch?v=nJRHEqp-yKQ&quot;,&quot;archived_href&quot;:&quot;http:\\/\\/web.archive.org\\/web\\/20251114020016\\/https:\\/\\/www.youtube.com\\/watch?v=nJRHEqp-yKQ&quot;,&quot;redirect_href&quot;:&quot;&quot;,&quot;checks&quot;:[{&quot;date&quot;:&quot;2025-11-14 09:00:55&quot;,&quot;http_code&quot;:206}],&quot;broken&quot;:false,&quot;last_checked&quot;:{&quot;date&quot;:&quot;2025-11-14 09:00:55&quot;,&quot;http_code&quot;:206},&quot;process&quot;:&quot;done&quot;},{&quot;id&quot;:9766,&quot;href&quot;:&quot;https:\\/\\/www.billboard.com\\/music\\/rb-hip-hop\\/drake-drops-booking-agent-shared-kendrick-lamar-1236113230&quot;,&quot;archived_href&quot;:&quot;http:\\/\\/web.archive.org\\/web\\/20251114090003\\/https:\\/\\/www.billboard.com\\/music\\/rb-hip-hop\\/drake-drops-booking-agent-shared-kendrick-lamar-1236113230\\/&quot;,&quot;redirect_href&quot;:&quot;https:\\/\\/www.billboard.com\\/music\\/rb-hip-hop\\/drake-drops-booking-agent-shared-kendrick-lamar-1236113230\\/&quot;,&quot;checks&quot;:[{&quot;date&quot;:&quot;2025-11-14 09:29:15&quot;,&quot;http_code&quot;:200}],&quot;broken&quot;:false,&quot;last_checked&quot;:{&quot;date&quot;:&quot;2025-11-14 09:29:15&quot;,&quot;http_code&quot;:200},&quot;process&quot;:&quot;done&quot;}]'></div>\n<p>In case you missed it, <a href=\"https://www.youtube.com/watch?v=nJRHEqp-yKQ\">Kanye has started apologizing for the event he went through</a>. I didn&#8217;t comment on it publicly when it happened because it seemed so strange to me that such a beautiful soul, who had created so much life-changing music with so much love, could express such hate. I&#8217;ve had close friends who are bipolar, so I&#8217;m familiar with the disease, and seeing Ye&#8217;s episode was really heartbreaking, both for the things he was saying and also that it was clearly a medical issue, unfortunately, playing out in the public sphere. (I can&#8217;t imagine anything worse.) Every saint has a past and every sinner has a future. </p>\n\n\n\n<p>Who knows what&#8217;s next, but hopefully this is the start of a new generative era for Ye, who clearly has the ability to innovate across many fields. <a href=\"https://www.billboard.com/music/rb-hip-hop/drake-drops-booking-agent-shared-kendrick-lamar-1236113230/\">Especially with no rap songs in the Billboard 40 for the first time since 1990</a>! It does feel like we&#8217;re living through a New Renaissance right now, there&#8217;s an explosion of creativity and access. I&#8217;m wishing Ye peace and equanimity with the challenges he&#8217;s facing, and I&#8217;m definitely going to revisit some of his early work (<em>The College Dropout</em> (ha!) through <em>Cruel Summer</em>) that was so influential on me as I was growing up.</p>\n",
+            "extracted_text": "\nIn case you missed it, Kanye has started apologizing for the event he went through. I didn&#8217;t comment on it publicly when it happened because it seemed so strange to me that such a beautiful soul, who had created so much life-changing music with so much love, could express such hate. I&#8217;ve had close friends who are bipolar, so I&#8217;m familiar with the disease, and seeing Ye&#8217;s episode was really heartbreaking, both for the things he was saying and also that it was clearly a medical issue, unfortunately, playing out in the public sphere. (I can&#8217;t imagine anything worse.) Every saint has a past and every sinner has a future. \n\n\n\nWho knows what&#8217;s next, but hopefully this is the start of a new generative era for Ye, who clearly has the ability to innovate across many fields. Especially with no rap songs in the Billboard 40 for the first time since 1990! It does feel like we&#8217;re living through a New Renaissance right now, there&#8217;s an explosion of creativity and access. I&#8217;m wishing Ye peace and equanimity with the challenges he&#8217;s facing, and I&#8217;m definitely going to revisit some of his early work (The College Dropout (ha!) through Cruel Summer) that was so influential on me as I was growing up.\n",
+            "headings": null,
+            "images": null,
+            "links": null,
+            "schema_markup": null,
+            "created_at": "2025-11-14T13:53:35.000000Z"
+        }
+    }
+}

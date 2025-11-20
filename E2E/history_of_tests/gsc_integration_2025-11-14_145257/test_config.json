@@ -1,0 +1,14 @@
+{
+    "test_id": "gsc_integration_2025-11-14_145257",
+    "tenant_id": "gsc-test-1763131976",
+    "website_url": "https://example.com",
+    "website_name": "Example.com Test Site",
+    "test_timestamp": "2025-11-14T14:53:27+00:00",
+    "environment": "local",
+    "debug_mode": true,
+    "database": "sqlite",
+    "posts_fetched": 0,
+    "issues_found": 0,
+    "test_duration": "7.16s",
+    "api_endpoint": "https://example.com/wp-json/wp/v2"
+}

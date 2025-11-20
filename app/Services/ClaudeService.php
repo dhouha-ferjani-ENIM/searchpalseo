@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+class ClaudeService
+{
+    protected string $apiKey;
+    protected string $model;
+    protected int $maxTokens;
+    protected string $apiUrl = 'https://api.anthropic.com/v1/messages';
+
+    public function __construct()
+    {
+        $this->apiKey = config('services.anthropic.api_key');
+        $this->model = config('services.anthropic.model', 'claude-sonnet-4-20250514');
+        $this->maxTokens = config('services.anthropic.max_tokens', 4096);
+
+        if (empty($this->apiKey)) {
+            throw new \Exception('Anthropic API key not configured');
+        }
+    }
+
+    /**
+     * Generate article from page brief
+     *
+     * @param array $pageBrief Page specification with keywords, title, etc.
+     * @return array ['content' => string, 'word_count' => int, 'tokens_used' => int]
+     */
+    public function generateArticle(array $pageBrief): array
+    {
+        $prompt = $this->buildPrompt($pageBrief);
+
+        Log::info('Calling Claude API', [
+            'model' => $this->model,
+            'primary_keyword' => $pageBrief['primary_keyword'] ?? 'unknown'
+        ]);
+
+        $response = Http::withHeaders([
+            'x-api-key' => $this->apiKey,
+            'anthropic-version' => '2023-06-01',
+            'content-type' => 'application/json',
+        ])
+        ->timeout(120)
+        ->post($this->apiUrl, [
+            'model' => $this->model,
+            'max_tokens' => $this->maxTokens,
+            'messages' => [
+                [
+                    'role' => 'user',
+                    'content' => $prompt
+                ]
+            ]
+        ]);
+
+        if (!$response->successful()) {
+            Log::error('Claude API error', [
+                'status' => $response->status(),
+                'body' => $response->body()
+            ]);
+            throw new \Exception('Claude API request failed: ' . $response->body());
+        }
+
+        $data = $response->json();
+
+        $content = $data['content'][0]['text'] ?? '';
+        $tokensUsed = $data['usage']['output_tokens'] ?? 0;
+        $wordCount = str_word_count(strip_tags($content));
+
+        Log::info('Claude API response received', [
+            'word_count' => $wordCount,
+            'tokens_used' => $tokensUsed
+        ]);
+
+        return [
+            'content' => $content,
+            'word_count' => $wordCount,
+            'tokens_used' => $tokensUsed,
+        ];
+    }
+
+    /**
+     * Build prompt from page brief
+     */
+    protected function buildPrompt(array $pageBrief): string
+    {
+        $primaryKeyword = $pageBrief['primary_keyword'] ?? 'the topic';
+        $secondaryKeywords = $pageBrief['secondary_keywords'] ?? [];
+        $h1 = $pageBrief['h1_suggestion'] ?? $primaryKeyword;
+        $h2s = $pageBrief['h2_suggestions'] ?? [];
+        $metaTitle = $pageBrief['meta_title_suggestion'] ?? $h1;
+        $metaDescription = $pageBrief['meta_description_suggestion'] ?? '';
+        $minWords = $pageBrief['min_word_count'] ?? 800;
+        $maxWords = $pageBrief['max_word_count'] ?? 2000;
+        $targetWords = $pageBrief['estimated_word_count'] ?? 1500;
+        $questionsToAnswer = $pageBrief['questions_to_answer'] ?? [];
+        $semanticKeywords = $pageBrief['semantic_keywords'] ?? [];
+        $contentAngle = $pageBrief['content_angle'] ?? 'Comprehensive guide';
+
+        $prompt = "You are an expert SEO content writer. Write a comprehensive, high-quality article based on the following specifications:\n\n";
+
+        $prompt .= "PRIMARY KEYWORD: {$primaryKeyword}\n\n";
+
+        if (!empty($secondaryKeywords)) {
+            $prompt .= "SECONDARY KEYWORDS:\n";
+            foreach (array_slice($secondaryKeywords, 0, 10) as $kw) {
+                $prompt .= "- {$kw}\n";
+            }
+            $prompt .= "\n";
+        }
+
+        $prompt .= "TITLE (H1): {$h1}\n\n";
+
+        if (!empty($h2s)) {
+            $prompt .= "REQUIRED H2 SECTIONS:\n";
+            foreach ($h2s as $h2) {
+                $prompt .= "- {$h2}\n";
+            }
+            $prompt .= "\n";
+        }
+
+        if (!empty($questionsToAnswer)) {
+            $prompt .= "QUESTIONS TO ANSWER:\n";
+            foreach ($questionsToAnswer as $question) {
+                $prompt .= "- {$question}\n";
+            }
+            $prompt .= "\n";
+        }
+
+        $prompt .= "TARGET WORD COUNT: {$targetWords} words (minimum {$minWords}, maximum {$maxWords})\n\n";
+        $prompt .= "CONTENT ANGLE: {$contentAngle}\n\n";
+
+        if (!empty($semanticKeywords)) {
+            $keywordList = implode(', ', array_slice($semanticKeywords, 0, 15));
+            $prompt .= "SEMANTIC KEYWORDS TO INCLUDE: {$keywordList}\n\n";
+        }
+
+        $prompt .= "REQUIREMENTS:\n";
+        $prompt .= "1. Write in HTML format with proper semantic tags (h1, h2, h3, p, ul, ol, strong, em)\n";
+        $prompt .= "2. Start with the H1 title\n";
+        $prompt .= "3. Include all specified H2 sections\n";
+        $prompt .= "4. Answer all questions naturally within the content\n";
+        $prompt .= "5. Use the primary keyword naturally 3-5 times\n";
+        $prompt .= "6. Use secondary keywords naturally throughout\n";
+        $prompt .= "7. Include semantic keywords naturally\n";
+        $prompt .= "8. Write in a clear, engaging, professional tone\n";
+        $prompt .= "9. Use short paragraphs (3-4 sentences max)\n";
+        $prompt .= "10. Include bullet points or numbered lists where appropriate\n";
+        $prompt .= "11. Make it actionable and valuable to readers\n";
+        $prompt .= "12. Ensure content flows naturally and reads well\n\n";
+
+        $prompt .= "META INFORMATION (for reference only, not to include in article):\n";
+        $prompt .= "Meta Title: {$metaTitle}\n";
+        $prompt .= "Meta Description: {$metaDescription}\n\n";
+
+        $prompt .= "Now write the complete article in HTML format:";
+
+        return $prompt;
+    }
+
+    /**
+     * Estimate cost for generation
+     */
+    public function estimateCost(int $wordCount): float
+    {
+        // Claude Sonnet 4: ~$3 per million input tokens, ~$15 per million output tokens
+        // Rough estimate: 1 word ≈ 1.3 tokens
+        $outputTokens = $wordCount * 1.3;
+        $inputTokens = 1000; // Approximate prompt size
+
+        $inputCost = ($inputTokens / 1_000_000) * 3;
+        $outputCost = ($outputTokens / 1_000_000) * 15;
+
+        return round($inputCost + $outputCost, 4);
+    }
+}

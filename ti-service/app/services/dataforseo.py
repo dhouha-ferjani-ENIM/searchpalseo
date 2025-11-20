@@ -3,6 +3,7 @@ import httpx
 import logging
 from typing import List, Dict, Any, Optional
 from base64 import b64encode
+from app.services.cache import CacheService
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +19,13 @@ class DataForSEOClient:
             "Content-Type": "application/json"
         }
         self.credits_used = 0
+
+        # Initialize cache service
+        try:
+            self.cache = CacheService()
+        except Exception as e:
+            logger.warning(f"Cache initialization failed: {e}. Running without cache.")
+            self.cache = None
 
     async def _post(self, endpoint: str, data: List[Dict]) -> Dict[str, Any]:
         """Make POST request to DataForSEO API"""
@@ -63,6 +71,23 @@ class DataForSEOClient:
         Returns:
             SERP data with organic results, PAA, related searches
         """
+        # Check cache first
+        cache_params = {
+            "keyword": keyword,
+            "location": location,
+            "language": language,
+            "depth": depth
+        }
+
+        if self.cache:
+            cached_result = self.cache.get('serp', cache_params)
+            if cached_result:
+                logger.info(f"CACHE HIT: SERP for '{keyword}'")
+                return cached_result
+
+        # Cache miss - call API
+        logger.info(f"CACHE MISS: SERP for '{keyword}' - calling DataForSEO API")
+
         data = [{
             "keyword": keyword,
             "location_name": location,
@@ -71,6 +96,11 @@ class DataForSEOClient:
         }]
 
         result = await self._post("/v3/serp/google/organic/live/advanced", data)
+
+        # Store in cache
+        if self.cache:
+            self.cache.set('serp', cache_params, result)
+
         return result
 
     async def get_people_also_ask(
@@ -160,6 +190,22 @@ class DataForSEOClient:
         Returns:
             List of autocomplete suggestions
         """
+        # Check cache first
+        cache_params = {
+            "keyword": keyword,
+            "location": location,
+            "language": language
+        }
+
+        if self.cache:
+            cached_result = self.cache.get('autocomplete', cache_params)
+            if cached_result:
+                logger.info(f"CACHE HIT: Autocomplete for '{keyword}'")
+                return cached_result
+
+        # Cache miss - call API
+        logger.info(f"CACHE MISS: Autocomplete for '{keyword}' - calling DataForSEO API")
+
         data = [{
             "keyword": keyword,
             "location_name": location,
@@ -178,6 +224,10 @@ class DataForSEOClient:
                         suggestions.append(item['suggestion'])
         except Exception as e:
             logger.warning(f"Error extracting autocomplete: {e}")
+
+        # Store in cache
+        if self.cache:
+            self.cache.set('autocomplete', cache_params, suggestions)
 
         return suggestions
 
@@ -255,3 +305,9 @@ class DataForSEOClient:
     def get_credits_used(self) -> float:
         """Get total credits used in this session"""
         return self.credits_used
+
+    def get_cache_stats(self) -> Dict[str, Any]:
+        """Get cache statistics"""
+        if self.cache:
+            return self.cache.get_stats()
+        return {'error': 'Cache not available'}

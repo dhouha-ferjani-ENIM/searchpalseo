@@ -33,6 +33,100 @@ class WordPressClient
     }
 
     /**
+     * Create a new post in WordPress
+     *
+     * @param array $data Post data
+     * @return array WordPress post response
+     * @throws \Exception
+     */
+    public function createPost(array $data): array
+    {
+        $response = Http::withBasicAuth(
+            $this->website->wp_username,
+            $this->website->wp_app_password
+        )
+            ->post($this->baseUrl . '/posts', $data);
+
+        if (!$response->successful()) {
+            $error = $response->json('message') ?? 'Failed to create WordPress post';
+            throw new \Exception("WordPress API Error: {$error}");
+        }
+
+        return $response->json();
+    }
+
+    /**
+     * Update an existing post in WordPress
+     *
+     * @param int $postId WordPress post ID
+     * @param array $data Post data to update
+     * @return array WordPress post response
+     * @throws \Exception
+     */
+    public function updatePost(int $postId, array $data): array
+    {
+        $response = Http::withBasicAuth(
+            $this->website->wp_username,
+            $this->website->wp_app_password
+        )
+            ->post($this->baseUrl . "/posts/{$postId}", $data);
+
+        if (!$response->successful()) {
+            $error = $response->json('message') ?? 'Failed to update WordPress post';
+            throw new \Exception("WordPress API Error: {$error}");
+        }
+
+        return $response->json();
+    }
+
+    /**
+     * Delete a post in WordPress
+     *
+     * @param int $postId WordPress post ID
+     * @param bool $force Force delete (true) or move to trash (false)
+     * @return array WordPress response
+     * @throws \Exception
+     */
+    public function deletePost(int $postId, bool $force = false): array
+    {
+        $response = Http::withBasicAuth(
+            $this->website->wp_username,
+            $this->website->wp_app_password
+        )
+            ->delete($this->baseUrl . "/posts/{$postId}", [
+                'force' => $force,
+            ]);
+
+        if (!$response->successful()) {
+            $error = $response->json('message') ?? 'Failed to delete WordPress post';
+            throw new \Exception("WordPress API Error: {$error}");
+        }
+
+        return $response->json();
+    }
+
+    /**
+     * Get a single post by ID
+     *
+     * @param int $postId WordPress post ID
+     * @return array|null WordPress post data
+     */
+    public function getPost(int $postId): ?array
+    {
+        $response = Http::withBasicAuth(
+            $this->website->wp_username,
+            $this->website->wp_app_password
+        )
+            ->get($this->baseUrl . "/posts/{$postId}");
+
+        if (!$response->successful()) {
+            return null;
+        }
+
+        return $response->json();
+    }
+
+    /**
      * Fetch all items from a paginated endpoint
      */
     protected function fetchAllPages(string $endpoint): array

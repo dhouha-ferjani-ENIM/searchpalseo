@@ -11,6 +11,7 @@ from app.services.embeddings import EmbeddingService
 from app.services.clustering import ClusteringService
 from app.services.pagespec import PageSpecGenerator
 from app.services.storage import StorageService
+from app.services.query_normalization import normalize_queries_for_clustering
 from app.utils.webhook import WebhookSender
 from app.utils.cost import CostCalculator
 
@@ -119,10 +120,14 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
         unique_queries = list(set(all_query_list))
         logger.info(f"Collected {len(unique_queries)} unique queries")
 
+        # Normalize queries (remove casing/punctuation duplicates)
+        normalized_queries, norm_metadata = normalize_queries_for_clustering(unique_queries)
+        logger.info(f"Normalized: {len(unique_queries)} → {len(normalized_queries)} queries ({norm_metadata['stats']['redundancy_pct']}% redundancy removed)")
+
         # Step 2: Generate embeddings
         logger.info("Step 2: Generating embeddings")
         embedding_service = EmbeddingService(settings.embedding_model)
-        embeddings = embedding_service.encode(unique_queries, show_progress=False)
+        embeddings = embedding_service.encode(normalized_queries, show_progress=False)
 
         # Step 3: Cluster queries
         logger.info("Step 3: Clustering queries")
@@ -130,7 +135,7 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
             min_cluster_size=options.get('cluster', {}).get('minClusterSize', 6)
         )
 
-        clustering_result = clustering_service.cluster(embeddings, unique_queries)
+        clustering_result = clustering_service.cluster(embeddings, normalized_queries)
         clusters = clustering_result['clusters']
 
         # Assign intent types and content types
@@ -159,7 +164,7 @@ def process_ti_job(self, job_id: str, job_request: Dict[str, Any]):
             'mode': mode,
             'seed_keyword': seed_keyword,
             'clusters': clusters,
-            'total_queries': len(unique_queries),
+            'total_queries': len(normalized_queries),
             'n_clusters': len(clusters)
         }
 

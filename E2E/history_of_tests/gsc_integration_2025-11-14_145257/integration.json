@@ -1,0 +1,20 @@
+{
+    "id": 1,
+    "service": "gsc",
+    "status": "active",
+    "site_url": "https://example.com/",
+    "last_sync_at": "2025-11-14T14:52:57+00:00",
+    "created_at": "2025-11-14T14:52:56+00:00",
+    "sync_logs": [
+        {
+            "id": 1,
+            "type": "import",
+            "status": "success",
+            "records_processed": 30,
+            "started_at": "2025-11-14T14:52:56+00:00",
+            "completed_at": "2025-11-14T14:52:57+00:00",
+            "duration_seconds": 1,
+            "error_message": null
+        }
+    ]
+}

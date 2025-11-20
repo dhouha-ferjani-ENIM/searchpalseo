@@ -1,0 +1,2397 @@
+{
+  "version": "0.1.20251023",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "26.9423 sec.",
+  "cost": 0.002,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "11121136-1173-0139-0000-3f6bfa696e1b",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "26.7662 sec.",
+      "cost": 0.002,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "serp",
+        "google",
+        "organic",
+        "task_get",
+        "advanced",
+        "11121136-1173-0139-0000-3f6bfa696e1b"
+      ],
+      "data": {
+        "api": "serp",
+        "function": "task_get",
+        "se": "google",
+        "se_type": "organic",
+        "keyword": "natural cosmetics",
+        "location_name": "United States",
+        "language_code": "en",
+        "depth": 10,
+        "postback_data": "advanced",
+        "device": "desktop",
+        "os": "windows"
+      },
+      "result": [
+        {
+          "keyword": "natural cosmetics",
+          "type": "organic",
+          "se_domain": "google.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "check_url": "https://www.google.com/search?q=natural%20cosmetics&hl=en&gl=US&ie=UTF-8&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+          "datetime": "2025-11-12 09:36:42 +00:00",
+          "spell": null,
+          "refinement_chips": {
+            "type": "refinement_chips",
+            "xpath": "/html[1]/body[1]/div[3]/div[1]/div[9]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]",
+            "items": [
+              {
+                "type": "refinement_chips_element",
+                "title": "Beige",
+                "url": "https://www.google.com/search?q=beige+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyFwgBEgVCZWlnZToMCNiM9QEQoov1ATALWP-qIGAB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAF6BAgwEHI",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Nearby",
+                "url": "https://www.google.com/search?q=natural+cosmetics+nearby&hl=en&gl=US&shoprs=CAEYAyoRbmF0dXJhbCBjb3NtZXRpY3MyDAgDEgZOZWFyYnkYAlj_qiBgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAJ6BAgwEHM",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Reviews",
+                "url": "https://www.google.com/search?q=reviews+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyCwgSEgdSZXZpZXdzYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAN6BAgwEHQ",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Buy",
+                "url": "https://www.google.com/search?q=buy+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyBwgSEgNCdXlgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAR6BAgwEHU",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Moisturizers",
+                "url": "https://www.google.com/search?q=moisturizers+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyEAgJEgxNb2lzdHVyaXplcnNgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAV6BAgwEHY",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Brand",
+                "url": "https://www.google.com/search?q=brand+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyCQgSEgVCcmFuZGAB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAZ6BAgwEHc",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Foundation",
+                "url": "https://www.google.com/search?q=foundation+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyDggJEgpGb3VuZGF0aW9uYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAd6BAgwEHg",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Organic",
+                "url": "https://www.google.com/search?q=organic+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyGQgBEgdPcmdhbmljOgwI3aK0ARDeorQBMABY_6ogYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAh6BAgwEHk",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Eye Palettes",
+                "url": "https://www.google.com/search?q=eye+palettes+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyEAgJEgxFeWUgUGFsZXR0ZXNgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAl6BAgwEHo",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Store",
+                "url": "https://www.google.com/search?q=store+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyCQgSEgVTdG9yZWAB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAp6BAgwEHs",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Eyeshadow",
+                "url": "https://www.google.com/search?q=eyeshadow+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyDQgJEglFeWVzaGFkb3dgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAt6BAgwEHw",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Concealer",
+                "url": "https://www.google.com/search?q=concealer+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyDQgJEglDb25jZWFsZXJgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKAx6BAgwEH0",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Body Lotion",
+                "url": "https://www.google.com/search?q=body+lotion+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyDwgJEgtCb2R5IExvdGlvbmAB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKA16BAgwEH4",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Lipstick",
+                "url": "https://www.google.com/search?q=lipstick+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyDAgJEghMaXBzdGlja2AB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKA56BAgwEH8",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Facial Moisturizers",
+                "url": "https://www.google.com/search?q=facial+moisturizers+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyFwgJEhNGYWNpYWwgTW9pc3R1cml6ZXJzYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKA96BQgwEIAB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Get it by Fri",
+                "url": "https://www.google.com/search?q=natural+cosmetics&hl=en&gl=US&shoprs=CAESDZoBCgoIEAI4AUAFSAEYFCoRbmF0dXJhbCBjb3NtZXRpY3MyJggUEg1HZXQgaXQgYnkgRnJpIg2aAQoKCBACOAFABUgBKgQQARgBYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBB6BQgwEIEB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Under $10",
+                "url": "https://www.google.com/search?q=natural+cosmetics+under+$10&hl=en&gl=US&shoprs=CAESDRILEQAAAADQEmNBGAEYBSoRbmF0dXJhbCBjb3NtZXRpY3MyIggFEglVbmRlciAkMTAYAiINEgsRAAAAANASY0EYASoCGAFY_6ogYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBF6BQgwEIIB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Bronzer",
+                "url": "https://www.google.com/search?q=bronzer+natural+cosmetics&hl=en&gl=US&shoprs=CAEYCSoRbmF0dXJhbCBjb3NtZXRpY3MyCwgJEgdCcm9uemVyYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBJ6BQgwEIMB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Usa",
+                "url": "https://www.google.com/search?q=usa+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyBwgSEgNVc2FgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBN6BQgwEIQB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Cruelty-free",
+                "url": "https://www.google.com/search?q=cruelty-free+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyHggBEgxDcnVlbHR5LWZyZWU6DAjdorQBENf4wgEwAFj_qiBgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBR6BQgwEIUB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "For Sensitive Skin",
+                "url": "https://www.google.com/search?q=natural+cosmetics+for+sensitive+skin&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyJAgBEhJGb3IgU2Vuc2l0aXZlIFNraW4YAjoKCP6vPBD_rzwwA1j_qiBgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBV6BQgwEIYB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Medium Coverage",
+                "url": "https://www.google.com/search?q=medium+coverage+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyHwgBEg9NZWRpdW0gQ292ZXJhZ2U6Cgj7rzwQ_K88MABY_6ogYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBZ6BQgwEIcB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Pink",
+                "url": "https://www.google.com/search?q=pink+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyFggBEgRQaW5rOgwI2Iz1ARDpivUBMAtY_6ogYAE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBd6BQgwEIgB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Fragrance-free",
+                "url": "https://www.google.com/search?q=fragrance-free+natural+cosmetics&hl=en&gl=US&shoprs=CAEYASoRbmF0dXJhbCBjb3NtZXRpY3MyIAgBEg5GcmFncmFuY2UtZnJlZToMCNzfhwEQ3d-HATADWP-qIGAB&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBh6BQgwEIkB",
+                "domain": "www.google.com",
+                "options": null
+              },
+              {
+                "type": "refinement_chips_element",
+                "title": "Online",
+                "url": "https://www.google.com/search?q=online+natural+cosmetics&hl=en&gl=US&shoprs=CAEYEioRbmF0dXJhbCBjb3NtZXRpY3MyCggSEgZPbmxpbmVgAQ&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQip4GKBl6BQgwEIoB",
+                "domain": "www.google.com",
+                "options": null
+              }
+            ]
+          },
+          "item_types": [
+            "organic",
+            "people_also_ask",
+            "video",
+            "discussions_and_forums",
+            "perspectives",
+            "popular_products",
+            "related_searches"
+          ],
+          "se_results_count": 101000000,
+          "pages_count": 1,
+          "items_count": 16,
+          "items": [
+            {
+              "type": "organic",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+              "domain": "www.aunaturalecosmetics.com",
+              "title": "Au Naturale Cosmetics | Natural Makeup | Organic Makeup",
+              "url": "https://www.aunaturalecosmetics.com/?srsltid=AfmBOopw_W8vgq2FEUkiXDchdYqXdFswoL-AEBQzNeLBwJ10hIVd14nB",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://www.aunaturalecosmetics.com",
+              "website_name": "Au Naturale Cosmetics",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": null,
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": null,
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:0"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": {
+                "current": 75,
+                "regular": null,
+                "max_value": null,
+                "currency": "USD",
+                "is_price_range": false,
+                "displayed_price": "Free delivery over $75"
+              },
+              "highlighted": null,
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 2,
+              "rank_absolute": 2,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]",
+              "domain": "credobeauty.com",
+              "title": "Clean Beauty | Credo Beauty Natural Makeup & Organic ...",
+              "url": "https://credobeauty.com/?srsltid=AfmBOooh3VvqhQeT06CQV4KE6murmyOOkSlA9IhVI58ubBH46x4QVa6X",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://credobeauty.com",
+              "website_name": "credobeauty.com",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": null,
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": null,
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:1"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": null,
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 3,
+              "rank_absolute": 3,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+              "domain": "www.allnaturalcosmetics.com",
+              "title": "All Natural Organic Cosmetics, Skin Care, Makeup & Body ...",
+              "url": "https://www.allnaturalcosmetics.com/",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://www.allnaturalcosmetics.com",
+              "website_name": "All Natural Cosmetics",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": null,
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": null,
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:2"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": {
+                "current": 10.95,
+                "regular": null,
+                "max_value": null,
+                "currency": "USD",
+                "is_price_range": false,
+                "displayed_price": "$10.95 delivery"
+              },
+              "highlighted": null,
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 4,
+              "rank_absolute": 4,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]",
+              "domain": "adelnaturalcosmetics.com",
+              "title": "A'del Natural Cosmetics",
+              "url": "https://adelnaturalcosmetics.com/?srsltid=AfmBOorcBUCg4HKNXYjKtPY5Q70N2xRRWAxPad0fTpCuPSW28JBel-zA",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://adelnaturalcosmetics.com",
+              "website_name": "A'del Natural Cosmetics",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "High end, handcrafted, organic and natural cosmetics providing holistic skin care solutions.",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": null,
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": [
+                "High end, handcrafted, organic and natural cosmetics"
+              ],
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Cosmetics",
+                  "description": null,
+                  "url": "https://adelnaturalcosmetics.com/collections/cosmetics",
+                  "domain": "adelnaturalcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Our Story",
+                  "description": null,
+                  "url": "https://adelnaturalcosmetics.com/pages/about",
+                  "domain": "adelnaturalcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Shop",
+                  "description": null,
+                  "url": "https://adelnaturalcosmetics.com/collections/all-products",
+                  "domain": "adelnaturalcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Best Sellers",
+                  "description": null,
+                  "url": "https://adelnaturalcosmetics.com/collections/best-sellers",
+                  "domain": "adelnaturalcosmetics.com"
+                }
+              ],
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 5,
+              "rank_absolute": 5,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]",
+              "domain": "naturalcosmeticslk.com",
+              "title": "Natural Cosmetics LK",
+              "url": "https://naturalcosmeticslk.com/",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://naturalcosmeticslk.com",
+              "website_name": "Natural Cosmetics LK",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "Sri Lanka's trusted Cosmetic Importer since 2015. We have been dedicated in bringing the best globally acclaimed skincare brands to Sri Lanka.",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "natural cosmetics from naturalcosmeticslk.com",
+                  "url": "https://naturalcosmeticslk.com/",
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:3"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": [
+                "Cosmetic"
+              ],
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 6,
+              "rank_absolute": 6,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]",
+              "domain": "www.100percentpure.com",
+              "title": "100% PURE: Organic & Natural Beauty Products",
+              "url": "https://www.100percentpure.com/?srsltid=AfmBOooWYzRp5-4Clpf187kT5mhi5DmZO7-gzvIH9eBKQeuecS5ym8Ng",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://www.100percentpure.com",
+              "website_name": "100% Pure",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "At 100% PURE, we are committed to formulating cruelty-free and natural makeup and skin care products. Shop our award-winning beauty products online now!",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": null,
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": [
+                "cruelty-free and natural makeup and skin care products"
+              ],
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 7,
+              "rank_absolute": 7,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]",
+              "domain": "iliabeauty.com",
+              "title": "Shop Clean, Natural & Organic Makeup",
+              "url": "https://iliabeauty.com/collections/all",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://iliabeauty.com › collections › all",
+              "website_name": "ILIA Beauty",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "All ILIA products are formulated without parabens, phtalates, sulfates, petrochemicals, mineral oil, nanoparticles, EDTA, DEA. Gluten-free. Cruelty-free.",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "natural cosmetics from iliabeauty.com",
+                  "url": "https://iliabeauty.com/collections/all",
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:4"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": {
+                "current": 26,
+                "regular": null,
+                "max_value": 137,
+                "currency": "USD",
+                "is_price_range": true,
+                "displayed_price": "$26 to $137"
+              },
+              "highlighted": null,
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 8,
+              "rank_absolute": 8,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]",
+              "domain": "www.thegoodtrade.com",
+              "title": "11 Best Clean And Non Toxic Makeup Brands (2025)",
+              "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://www.thegoodtrade.com › features › clean-organi...",
+              "website_name": "The Good Trade",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": null,
+              "pre_snippet": "2 days ago",
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": null,
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/11121136-1173-0139-0000-3f6bfa696e1b:5"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": null,
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Organic skincare products",
+                  "description": null,
+                  "url": "https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/",
+                  "domain": "www.thegoodtrade.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "10 Best Nontoxic Shampoos...",
+                  "description": null,
+                  "url": "https://www.thegoodtrade.com/features/natural-and-organic-hair-care-brands/",
+                  "domain": "www.thegoodtrade.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Ilia-skin-tint-review",
+                  "description": null,
+                  "url": "https://www.thegoodtrade.com/features/reviews-ilia-skin-tint/",
+                  "domain": "www.thegoodtrade.com"
+                }
+              ],
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": "2025-11-10 09:36:17 +00:00",
+              "rectangle": null
+            },
+            {
+              "type": "people_also_ask",
+              "rank_group": 1,
+              "rank_absolute": 9,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]/div[1]",
+              "items": [
+                {
+                  "type": "people_also_ask_element",
+                  "title": "What are natural cosmetics?",
+                  "seed_question": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+                  "expanded_element": [
+                    {
+                      "type": "people_also_ask_expanded_element",
+                      "featured_title": null,
+                      "url": "https://natrue.org/natural-cosmetics-importance/",
+                      "domain": "natrue.org",
+                      "title": "The Importance of Natural Cosmetics: Embrace Sustainable Beauty",
+                      "description": "Natural cosmetics avoid synthetic substances derived from mineral oil or petrochemicals like phthalates or oxybenzone, and instead using plant oils and other extracts – including those from certified organic agriculture, as well as other derived natural substances that work in harmony with the skin.",
+                      "images": null,
+                      "timestamp": null,
+                      "table": null
+                    }
+                  ]
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "What is the healthiest makeup brand?",
+                  "seed_question": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+                  "expanded_element": [
+                    {
+                      "type": "people_also_ask_ai_overview_expanded_element",
+                      "items": [
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": null,
+                          "text": "There is no single \"healthiest\" makeup brand, as \"healthiest\" can depend on specific ingredient standards and user concerns. However, brands often cited for their clean, non-toxic, and natural ingredients include ILIA, RMS Beauty, MERIT, Juice Beauty, and Well People. For those seeking certified organic products, brands like INIKA Organic are also a good choice.",
+                          "markdown": "`There is no single \"healthiest\" makeup brand, as \"healthiest\" can depend on specific ingredient standards and user concerns`.However, brands often cited for their clean, non-toxic, and natural ingredients include ILIA, RMS Beauty, MERIT, Juice Beauty, and Well People.For those seeking certified organic products, brands like INIKA Organic are also a good choice.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[2]](https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients)[[3]](https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.)[[4]](https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20($48)",
+                              "title": "10 Best Natural Foundations With Non Toxic Ingredients",
+                              "text": "Oct 24, 2025 —  Table of Contents * Best For Dewy, Hydrated Skin: ILIA ($54) * Most Lightweight Coverage Foundation: Juice Beauty ($4..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients",
+                              "title": "9 Clean & Nontoxic Makeup Brands Sold In Drugstores (2025) - The Good Trade",
+                              "text": "Oct 22, 2025 — Here are some nontoxic makeup brands available in drugstores: * **Well People** Plant-based makeup with natural ingred..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.",
+                              "title": "I tried Clean Foundations (here’s what I liked best!)",
+                              "text": "Jan 6, 2025 — I tried INIKA Organic Liquid Foundation Inika Organic has one of the highest ingredients standards, hands down, in the ..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.",
+                              "title": "60 Clean Makeup Brands (Ultimate Guide to Organic Makeup)",
+                              "text": "Clean Makeup vs Organic Makeup ... Almost all popular clean makeup brands today use synthetics, plastics, petroleum byproducts and..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "Brands focusing on non-toxic and clean ingredients",
+                          "text": "ILIA : Offers a range of multi-use products, often with natural SPF, made with clean ingredients. RMS Beauty : Uses natural ingredients and antioxidants in its formulas. MERIT : Formulated without many potentially unsafe ingredients and uses skin-loving components like plant-based squalane and vitamin B5. Juice Beauty : Known for organic, antioxidant-rich formulas. Well People : A plant-based brand with natural ingredients, available in drugstores. Jones Road : Founded by Bobbi Brown, this brand emphasizes high-quality, cruelty-free formulations free from harmful ingredients.",
+                          "markdown": "- **[ILIA](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=ILIA&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI1gEQAQ):** Offers a range of multi-use products, often with natural SPF, made with clean ingredients.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[2]](https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=1.,ILIA&text=ILIA%20is%20our%20go-to,%28Read%20all%20reviews.%29)[[3]](https://gurlgonegreen.com/2023/08/08/clean-makeup-brands/#:~:text=Ilia,products%20are%20easy%20to%20use.&text=Shop%20Ilia%20Here!)\n- **[RMS Beauty](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=RMS+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIhQIQAQ):** Uses natural ingredients and antioxidants in its formulas.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[2]](https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients)\n- **[MERIT](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=MERIT&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIngIQAQ):** Formulated without many potentially unsafe ingredients and uses skin-loving components like plant-based squalane and vitamin B5.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/#:~:text=Merit%20makes%20exactly%20what%20we,editor%20review%20of%20Merit%20Beauty.)[[2]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)\n- **[Juice Beauty](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Juice+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI-QIQAQ):** Known for organic, antioxidant-rich formulas.[[1]](https://www.reddit.com/r/moderatelygranolamoms/comments/1bbcq7n/non_toxic_makeup_brands/#:~:text=ILIA%20and%20Saie%20are%20NOT,mascara%20is%20INIKA%20Long%20Lash.)[[2]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[3]](https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=Juice%20Beauty's%20high-performance%20makeup%20line%20uses%20certified,create%20antioxidant-rich%20formulas%20that%20nourish%20the%20skin.)[[4]](https://thefiltery.com/healthy-natural-organic-makeup-brands/#:~:text=&text=Toups%20and%20Co.,10%25%20off%20with%20our%20link.)\n- **[Well People](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Well+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIxQIQAQ):** A plant-based brand with natural ingredients, available in drugstores.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[2]](https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients)\n- **[Jones Road](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Jones+Road&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI6QIQAQ):** Founded by Bobbi Brown, this brand emphasizes high-quality, cruelty-free formulations free from harmful ingredients.[[1]](https://the-ethos.co/cruelty-free-makeup-brands/#:~:text=1.,Jones%20Road&text=Why%20it's%20worth%20it:%20Founded,%2C%20healthy%2C%20and%20radiant%20skin.)",
+                          "links": [
+                            {
+                              "type": "link_element",
+                              "title": "ILIA",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=ILIA&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI1gEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "RMS Beauty",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=RMS+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIhQIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "MERIT",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=MERIT&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIngIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Juice Beauty",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Juice+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI-QIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Well People",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Well+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIxQIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Jones Road",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Jones+Road&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI6QIQAQ",
+                              "domain": "www.google.com"
+                            }
+                          ],
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Slow North",
+                              "domain": "www.slownorth.com",
+                              "url": "https://www.slownorth.com/blogs/journal/9-non-toxic-and-clean-makeup-brands#:~:text=There%20are%20many%20non-toxic%20makeup%20brands%20available%2C,**Crunchi**%20Non-toxic%20ingredients%20and%20certified%20organic%20ingredients",
+                              "title": "9 Non Toxic and Clean Makeup Brands",
+                              "text": "Jan 6, 2025 — There are many non-toxic makeup brands available, including brands that focus on natural ingredients and brands that ar..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.",
+                              "title": "60 Clean Makeup Brands (Ultimate Guide to Organic Makeup)",
+                              "text": "Clean Makeup vs Organic Makeup ... Almost all popular clean makeup brands today use synthetics, plastics, petroleum byproducts and..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20($48)",
+                              "title": "10 Best Natural Foundations With Non Toxic Ingredients",
+                              "text": "Oct 24, 2025 —  Table of Contents * Best For Dewy, Hydrated Skin: ILIA ($54) * Most Lightweight Coverage Foundation: Juice Beauty ($4..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=1.,ILIA&text=ILIA%20is%20our%20go-to,(Read%20all%20reviews.)",
+                              "title": "10 Clean Makeup Brands For Mature Skin In 2025 - The Good Trade",
+                              "text": "Sep 9, 2025 — 1. ILIA. ... ILIA is our go-to for skincare-based minimalist makeup that still allows you to play with color. Their mul..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Gurl Gone Green",
+                              "domain": "gurlgonegreen.com",
+                              "url": "https://gurlgonegreen.com/2023/08/08/clean-makeup-brands/#:~:text=Ilia,products%20are%20easy%20to%20use.&text=Shop%20Ilia%20Here!",
+                              "title": "15 Truly Non Toxic And Clean Makeup Brands - Gurl Gone Green",
+                              "text": "Aug 8, 2023 — Ilia. Ilia provides clean, skin-centric beauty products that protect the skin from environmental stressors through safe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients",
+                              "title": "9 Clean & Nontoxic Makeup Brands Sold In Drugstores (2025) - The Good Trade",
+                              "text": "Oct 22, 2025 — Here are some nontoxic makeup brands available in drugstores: * **Well People** Plant-based makeup with natural ingred..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/#:~:text=Merit%20makes%20exactly%20what%20we,editor%20review%20of%20Merit%20Beauty.",
+                              "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                              "text": "Oct 24, 2025 — Merit makes exactly what we need — no more, no less. The Los Angeles-based beauty brand offers a highly curated line o..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Reddit ·",
+                              "domain": "www.reddit.com",
+                              "url": "https://www.reddit.com/r/moderatelygranolamoms/comments/1bbcq7n/non_toxic_makeup_brands/#:~:text=ILIA%20and%20Saie%20are%20NOT,mascara%20is%20INIKA%20Long%20Lash.",
+                              "title": "Non toxic makeup brands? : r/moderatelygranolamoms - Reddit",
+                              "text": "Mar 10, 2024 — ILIA and Saie are NOT \"non-toxic\", just cleaner than conventional. For truly non-toxic makeup, go with 100 Percent Pur..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=Juice%20Beauty's%20high-performance%20makeup%20line%20uses%20certified,create%20antioxidant-rich%20formulas%20that%20nourish%20the%20skin.",
+                              "title": "10 Clean Makeup Brands For Mature Skin In 2025",
+                              "text": "Sep 9, 2025 — Juice Beauty's high-performance makeup line uses certified organic ingredients and vibrant plant pigments, to create an..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Filtery",
+                              "domain": "thefiltery.com",
+                              "url": "https://thefiltery.com/healthy-natural-organic-makeup-brands/#:~:text=&text=Toups%20and%20Co.,10%25%20off%20with%20our%20link.",
+                              "title": "These Healthy Makeup Brands Are 100% Natural & Organic",
+                              "text": "May 6, 2025 — 1. Toups & Co. ... Toups and Co. creates clean makeup and skincare products using minimal, recognizable, and cruelty-fr..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "the-ethos.co",
+                              "domain": "the-ethos.co",
+                              "url": "https://the-ethos.co/cruelty-free-makeup-brands/#:~:text=1.,Jones%20Road&text=Why%20it's%20worth%20it:%20Founded,%2C%20healthy%2C%20and%20radiant%20skin.",
+                              "title": "The 15 Best Clean Makeup Brands, From the Drugstore to ... - Ethos",
+                              "text": "Sep 19, 2025 — 1. Jones Road. ... Why it's worth it: Founded by makeup artist Bobbi Brown, Jones Road is a clean beauty brand celebra..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "Brands focusing on certified organic ingredients",
+                          "text": "INIKA Organic : This brand is certified organic, meaning at least 70% of its ingredients are organic, and it is often recommended for its high-ingredient standards. 100% Pure : Uses natural, organic, and botanical ingredients and is certified organic.",
+                          "markdown": "- **[INIKA Organic](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=INIKA+Organic&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI4gEQAQ):** This brand is certified organic, meaning at least 70% of its ingredients are organic, and it is often recommended for its high-ingredient standards.[[1]](https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.)\n- **[100% Pure](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=100%25+Pure&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI8wEQAQ):** Uses natural, organic, and botanical ingredients and is certified organic.[[1]](https://www.reddit.com/r/moderatelygranolamoms/comments/1bbcq7n/non_toxic_makeup_brands/#:~:text=ILIA%20and%20Saie%20are%20NOT,mascara%20is%20INIKA%20Long%20Lash.)[[2]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[3]](https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=1.,ILIA&text=ILIA%20is%20our%20go-to,%28Read%20all%20reviews.%29)[[4]](https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.)",
+                          "links": [
+                            {
+                              "type": "link_element",
+                              "title": "INIKA Organic",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=INIKA+Organic&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI4gEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "100% Pure",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=100%25+Pure&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI8wEQAQ",
+                              "domain": "www.google.com"
+                            }
+                          ],
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.",
+                              "title": "I tried Clean Foundations (here’s what I liked best!)",
+                              "text": "Jan 6, 2025 — I tried INIKA Organic Liquid Foundation Inika Organic has one of the highest ingredients standards, hands down, in the ..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "About Town",
+                              "domain": "www.abouttown.io",
+                              "url": "https://www.abouttown.io/features/elevate-your-beauty-routine-exploring-the-allure-of-clean-beauty-brands#:~:text=Ilia%20Beauty:%20Ilia%20is%20known%20for%20its,to%20recyclable%20packaging%2C%20furthering%20their%20eco-conscious%20mission.",
+                              "title": "Elevate Your Beauty Routine: Exploring the Allure of Clean Beauty Brands | About Town",
+                              "text": "Sep 20, 2023 — Ilia Beauty: Ilia is known for its clean and effective makeup products. They use certified organic ingredients and saf..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Reddit ·",
+                              "domain": "www.reddit.com",
+                              "url": "https://www.reddit.com/r/moderatelygranolamoms/comments/1bbcq7n/non_toxic_makeup_brands/#:~:text=ILIA%20and%20Saie%20are%20NOT,mascara%20is%20INIKA%20Long%20Lash.",
+                              "title": "Non toxic makeup brands? : r/moderatelygranolamoms - Reddit",
+                              "text": "Mar 10, 2024 — ILIA and Saie are NOT \"non-toxic\", just cleaner than conventional. For truly non-toxic makeup, go with 100 Percent Pur..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20($48)",
+                              "title": "10 Best Natural Foundations With Non Toxic Ingredients",
+                              "text": "Oct 24, 2025 —  Table of Contents * Best For Dewy, Hydrated Skin: ILIA ($54) * Most Lightweight Coverage Foundation: Juice Beauty ($4..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=1.,ILIA&text=ILIA%20is%20our%20go-to,(Read%20all%20reviews.)",
+                              "title": "10 Clean Makeup Brands For Mature Skin In 2025 - The Good Trade",
+                              "text": "Sep 9, 2025 — 1. ILIA. ... ILIA is our go-to for skincare-based minimalist makeup that still allows you to play with color. Their mul..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "How to choose the right brand for you",
+                          "text": "Check certifications: Look for certifications like USDA Organic to verify organic content, as some brands may be \"clean\" without being fully organic. Read ingredient lists: Some brands labeled \"clean\" may still use synthetics. If you want to avoid certain ingredients, check the list of excluded ingredients for each brand. Consider your needs: Some brands are better for specific skin types or coverage needs, like Well People for oily skin or ILIA for dewy skin. Look at packaging: Many brands now use sustainable packaging, which may be a priority for some consumers.",
+                          "markdown": "- **Check certifications:** Look for certifications like USDA Organic to verify organic content, as some brands may be \"clean\" without being fully organic.[[1]](https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.)\n- **Read ingredient lists:** Some brands labeled \"clean\" may still use synthetics.If you want to avoid certain ingredients, check the list of excluded ingredients for each brand.[[1]](https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.)\n- **Consider your needs:** Some brands are better for specific skin types or coverage needs, like Well People for oily skin or ILIA for dewy skin.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20%28$48%29)[[2]](https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.)\n- **Look at packaging:** Many brands now use sustainable packaging, which may be a priority for some consumers.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/#:~:text=Merit%20makes%20exactly%20what%20we,editor%20review%20of%20Merit%20Beauty.)[[2]](https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients)[[3]](https://www.cleanhub.com/blog/beauty-industry-environmental-impact#:~:text=Sustainability%20has%20become%20a%20big%20priority%20for,for%20brands%20that%20came%20in%20sustainable%20packaging.)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.",
+                              "title": "60 Clean Makeup Brands (Ultimate Guide to Organic Makeup)",
+                              "text": "Clean Makeup vs Organic Makeup ... Almost all popular clean makeup brands today use synthetics, plastics, petroleum byproducts and..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20($48)",
+                              "title": "10 Best Natural Foundations With Non Toxic Ingredients",
+                              "text": "Oct 24, 2025 —  Table of Contents * Best For Dewy, Hydrated Skin: ILIA ($54) * Most Lightweight Coverage Foundation: Juice Beauty ($4..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "ORGANIC BEAUTY LOVER",
+                              "domain": "organicbeautylover.com",
+                              "url": "https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.",
+                              "title": "I tried Clean Foundations (here’s what I liked best!)",
+                              "text": "Jan 6, 2025 — I tried INIKA Organic Liquid Foundation Inika Organic has one of the highest ingredients standards, hands down, in the ..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/#:~:text=Merit%20makes%20exactly%20what%20we,editor%20review%20of%20Merit%20Beauty.",
+                              "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                              "text": "Oct 24, 2025 — Merit makes exactly what we need — no more, no less. The Los Angeles-based beauty brand offers a highly curated line o..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients",
+                              "title": "9 Clean & Nontoxic Makeup Brands Sold In Drugstores (2025) - The Good Trade",
+                              "text": "Oct 22, 2025 — Here are some nontoxic makeup brands available in drugstores: * **Well People** Plant-based makeup with natural ingred..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "CleanHub",
+                              "domain": "www.cleanhub.com",
+                              "url": "https://www.cleanhub.com/blog/beauty-industry-environmental-impact#:~:text=Sustainability%20has%20become%20a%20big%20priority%20for,for%20brands%20that%20came%20in%20sustainable%20packaging.",
+                              "title": "The Environmental Impact of the Beauty Industry",
+                              "text": "Jan 8, 2025 — Sustainability has become a big priority for a lot of beauty lovers, meaning they look for products that have reduced p..."
+                            }
+                          ]
+                        }
+                      ],
+                      "references": [
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/#:~:text=Merit%20makes%20exactly%20what%20we,editor%20review%20of%20Merit%20Beauty.",
+                          "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                          "text": "Oct 24, 2025 — Merit makes exactly what we need — no more, no less. The Los Angeles-based beauty brand offers a highly curated line o..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Slow North",
+                          "domain": "www.slownorth.com",
+                          "url": "https://www.slownorth.com/blogs/journal/9-non-toxic-and-clean-makeup-brands#:~:text=There%20are%20many%20non-toxic%20makeup%20brands%20available%2C,**Crunchi**%20Non-toxic%20ingredients%20and%20certified%20organic%20ingredients",
+                          "title": "9 Non Toxic and Clean Makeup Brands",
+                          "text": "Jan 6, 2025 — There are many non-toxic makeup brands available, including brands that focus on natural ingredients and brands that ar..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Reddit ·",
+                          "domain": "www.reddit.com",
+                          "url": "https://www.reddit.com/r/moderatelygranolamoms/comments/1bbcq7n/non_toxic_makeup_brands/#:~:text=ILIA%20and%20Saie%20are%20NOT,mascara%20is%20INIKA%20Long%20Lash.",
+                          "title": "Non toxic makeup brands? : r/moderatelygranolamoms - Reddit",
+                          "text": "Mar 10, 2024 — ILIA and Saie are NOT \"non-toxic\", just cleaner than conventional. For truly non-toxic makeup, go with 100 Percent Pur..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Table%20of%20Contents%20*%20Best%20For%20Dewy%2C,*%20Most%20Travel-Friendly%20Packaging:%20100%25%20Pure%20($48)",
+                          "title": "10 Best Natural Foundations With Non Toxic Ingredients",
+                          "text": "Oct 24, 2025 —  Table of Contents * Best For Dewy, Hydrated Skin: ILIA ($54) * Most Lightweight Coverage Foundation: Juice Beauty ($4..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=1.,ILIA&text=ILIA%20is%20our%20go-to,(Read%20all%20reviews.)",
+                          "title": "10 Clean Makeup Brands For Mature Skin In 2025 - The Good Trade",
+                          "text": "Sep 9, 2025 — 1. ILIA. ... ILIA is our go-to for skincare-based minimalist makeup that still allows you to play with color. Their mul..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/#:~:text=Juice%20Beauty's%20high-performance%20makeup%20line%20uses%20certified,create%20antioxidant-rich%20formulas%20that%20nourish%20the%20skin.",
+                          "title": "10 Clean Makeup Brands For Mature Skin In 2025",
+                          "text": "Sep 9, 2025 — Juice Beauty's high-performance makeup line uses certified organic ingredients and vibrant plant pigments, to create an..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/affordable-natural-makeup-skincare/#:~:text=Here%20are%20some%20nontoxic%20makeup%20brands%20available,and%20gluten-free%20products%20with%20certified%20organic%20ingredients",
+                          "title": "9 Clean & Nontoxic Makeup Brands Sold In Drugstores (2025) - The Good Trade",
+                          "text": "Oct 22, 2025 — Here are some nontoxic makeup brands available in drugstores: * **Well People** Plant-based makeup with natural ingred..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "ORGANIC BEAUTY LOVER",
+                          "domain": "organicbeautylover.com",
+                          "url": "https://organicbeautylover.com/makeup/best-clean-foundation/#:~:text=I%20tried%20INIKA%20Organic%20Liquid,repurchase%20time%20and%20time%20again.",
+                          "title": "I tried Clean Foundations (here’s what I liked best!)",
+                          "text": "Jan 6, 2025 — I tried INIKA Organic Liquid Foundation Inika Organic has one of the highest ingredients standards, hands down, in the ..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Gurl Gone Green",
+                          "domain": "gurlgonegreen.com",
+                          "url": "https://gurlgonegreen.com/2023/08/08/clean-makeup-brands/#:~:text=Ilia,products%20are%20easy%20to%20use.&text=Shop%20Ilia%20Here!",
+                          "title": "15 Truly Non Toxic And Clean Makeup Brands - Gurl Gone Green",
+                          "text": "Aug 8, 2023 — Ilia. Ilia provides clean, skin-centric beauty products that protect the skin from environmental stressors through safe..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "ORGANIC BEAUTY LOVER",
+                          "domain": "organicbeautylover.com",
+                          "url": "https://organicbeautylover.com/makeup/best-natural-organic-makeup-brands/#:~:text=Clean%20Makeup%20vs%20Organic%20Makeup,-There%20is%20no&text=Almost%20all%20popular%20clean%20makeup,with%20your%20needs%20and%20concerns.",
+                          "title": "60 Clean Makeup Brands (Ultimate Guide to Organic Makeup)",
+                          "text": "Clean Makeup vs Organic Makeup ... Almost all popular clean makeup brands today use synthetics, plastics, petroleum byproducts and..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Filtery",
+                          "domain": "thefiltery.com",
+                          "url": "https://thefiltery.com/healthy-natural-organic-makeup-brands/#:~:text=&text=Toups%20and%20Co.,10%25%20off%20with%20our%20link.",
+                          "title": "These Healthy Makeup Brands Are 100% Natural & Organic",
+                          "text": "May 6, 2025 — 1. Toups & Co. ... Toups and Co. creates clean makeup and skincare products using minimal, recognizable, and cruelty-fr..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "the-ethos.co",
+                          "domain": "the-ethos.co",
+                          "url": "https://the-ethos.co/cruelty-free-makeup-brands/#:~:text=1.,Jones%20Road&text=Why%20it's%20worth%20it:%20Founded,%2C%20healthy%2C%20and%20radiant%20skin.",
+                          "title": "The 15 Best Clean Makeup Brands, From the Drugstore to ... - Ethos",
+                          "text": "Sep 19, 2025 — 1. Jones Road. ... Why it's worth it: Founded by makeup artist Bobbi Brown, Jones Road is a clean beauty brand celebra..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "About Town",
+                          "domain": "www.abouttown.io",
+                          "url": "https://www.abouttown.io/features/elevate-your-beauty-routine-exploring-the-allure-of-clean-beauty-brands#:~:text=Ilia%20Beauty:%20Ilia%20is%20known%20for%20its,to%20recyclable%20packaging%2C%20furthering%20their%20eco-conscious%20mission.",
+                          "title": "Elevate Your Beauty Routine: Exploring the Allure of Clean Beauty Brands | About Town",
+                          "text": "Sep 20, 2023 — Ilia Beauty: Ilia is known for its clean and effective makeup products. They use certified organic ingredients and saf..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "CleanHub",
+                          "domain": "www.cleanhub.com",
+                          "url": "https://www.cleanhub.com/blog/beauty-industry-environmental-impact#:~:text=Sustainability%20has%20become%20a%20big%20priority%20for,for%20brands%20that%20came%20in%20sustainable%20packaging.",
+                          "title": "The Environmental Impact of the Beauty Industry",
+                          "text": "Jan 8, 2025 — Sustainability has become a big priority for a lot of beauty lovers, meaning they look for products that have reduced p..."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "What is the best natural skincare brand?",
+                  "seed_question": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+                  "expanded_element": [
+                    {
+                      "type": "people_also_ask_ai_overview_expanded_element",
+                      "items": [
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": null,
+                          "text": "Some of the best natural skincare brands include Ursa Major for its eco-friendly practices, OSEA and True Botanicals for \"clean\" and effective ingredients, and Blendily for handcrafted, locally sourced products. Other popular brands recognized for their natural formulations are Drunk Elephant, Youth to the People, Supergoop, and Honest Beauty.",
+                          "markdown": "Some of the best natural skincare brands include Ursa Major for its eco-friendly practices, OSEA and True Botanicals for \"clean\" and effective ingredients, and Blendily for handcrafted, locally sourced products.Other popular brands recognized for their natural formulations are Drunk Elephant, Youth to the People, Supergoop, and Honest Beauty.[[1]](https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.)[[2]](https://www.goingzerowaste.com/blog/organic-zero-waste-skincare-brands/#:~:text=MY%20DISCLOSURE%20POLICY.-,1.,code%20'GZW-GOLD'.)[[3]](https://organicallybecca.com/affordable-clean-beauty-organic-skincare-brands/#:~:text=Cruelty-Free%20%28Some%20are%20vegan,even%20better%20over%20recent%20years!)[[4]](https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.)[[5]](https://makersrow.com/blog/best-clean-beauty-brands/)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.",
+                              "title": "11 Best Organic Skincare Brands For 2025 - The Good Trade",
+                              "text": "I don't know how much better my skin might look if I had been using serum (I choose not to dwell on the past), but I can say the f..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Going Zero Waste",
+                              "domain": "www.goingzerowaste.com",
+                              "url": "https://www.goingzerowaste.com/blog/organic-zero-waste-skincare-brands/#:~:text=MY%20DISCLOSURE%20POLICY.-,1.,code%20'GZW-GOLD'.",
+                              "title": "The 20 Best Natural Skin Care Brands to Try - Going Zero Waste",
+                              "text": "Aug 17, 2020 — 1. blendily: Blendily is a women-owned, botanical wellness company based in Portland, Oregon with a staff of esthetici..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Organically Becca",
+                              "domain": "organicallybecca.com",
+                              "url": "https://organicallybecca.com/affordable-clean-beauty-organic-skincare-brands/#:~:text=Cruelty-Free%20(Some%20are%20vegan,even%20better%20over%20recent%20years!",
+                              "title": "23+ Affordable Clean Beauty & Skincare Brands • Organically Becca",
+                              "text": "Jan 3, 2023 — Cruelty-Free (Some are vegan) • EWG Verified You've likely heard of Honest! They were founded by actress Jessica Alba i..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Condé Nast Traveler",
+                              "domain": "www.cntraveler.com",
+                              "url": "https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.",
+                              "title": "7 Eco-Friendly Skincare Brands to Add to Your Dopp Kit",
+                              "text": "Apr 20, 2025 — Ursa Major takes a well-rounded approach to being mindful of the environment. In collaboration with rePurpose Global,"
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Maker's Row",
+                              "domain": "makersrow.com",
+                              "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                              "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                              "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "Brands known for specific qualities",
+                          "text": "Eco-conscious and sustainable: Ursa Major: A B Corp that uses plant-based ingredients, partners with environmental organizations, and removes more plastic than it produces. OSEA: Focuses on marine-based ingredients and uses sustainable packaging. Lucy Bee: A UK-based company committed to organic, natural, vegan, and cruelty-free products, with a focus on palm oil-free formulations. Handcrafted and small-batch: Blendily: A women-owned company that handmakes its products in-house, featuring locally grown herbs and foraged flowers. Penny Lane Organics: Creates products in small batches using organic ingredients, ensuring freshness and quality. High-performance and clean ingredients: True Botanicals: Known for its \"clean\" ingredients and effective, science-backed natural formulations. Drunk Elephant: A popular brand in the clean beauty space with a focus on ingredient safety and effectiveness. Cocokind: A brand that provides effective, plant-based products and is widely available at retailers like Target and Thrive Market. Honest Beauty: Founded by Jessica Alba, this brand bans over 2,500 ingredients and is committed to creating effective and safe products. Specialty and unique ingredients: Masama: Features the potent antioxidant green rooibos extract in all its products, which is known for its protective and healing properties. ishga: An award-winning range from Scotland that uses a potent, mineral-rich seaweed extract. Terme di Saturnia: Uses a unique ingredient from Italy's thermal springs called Bio-Plancton, which is rich in antioxidants and minerals.",
+                          "markdown": "- **Eco-conscious and sustainable:** \n\t- **Ursa Major:** A B Corp that uses plant-based ingredients, partners with environmental organizations, and removes more plastic than it produces.[[1]](https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.)[[2]](https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.)\n\t- **OSEA:** Focuses on marine-based ingredients and uses sustainable packaging.[[1]](https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.)[[2]](https://makersrow.com/blog/best-clean-beauty-brands/)[[3]](https://observer.com/2021/04/best-sustainable-clean-skincare-beauty-brands-to-shop-earth-day/#:~:text=This%20brand%20is%20entirely%20inspired%20by%20the,ingredients%2C%20and%20uses%20recyclable%20packing%20and%20materials.)[[4]](https://acure.com/blogs/acure/2025s-best-clean-skincare-brands)\n\t- **Lucy Bee:** A UK-based company committed to organic, natural, vegan, and cruelty-free products, with a focus on palm oil-free formulations.[[1]](https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/organic-skincare/#:~:text=Sustainably%20sourced%2C%20formulated%20and%20manufactured,organic%20and%20sustainably-sourced%20ingredients.)\n- **Handcrafted and small-batch:** \n\t- **Blendily:** A women-owned company that handmakes its products in-house, featuring locally grown herbs and foraged flowers.[[1]](https://www.goingzerowaste.com/blog/organic-zero-waste-skincare-brands/#:~:text=MY%20DISCLOSURE%20POLICY.-,1.,code%20'GZW-GOLD'.)\n\t- **Penny Lane Organics:** Creates products in small batches using organic ingredients, ensuring freshness and quality.[[1]](https://www.cleanbeautyawards.com/blog/discover-36-must-try-brands-from-canada-for-your-clean-beauty-needs#:~:text=Penny%20Lane%20Organics&text=Their%20products%20are%20created%20based,vitamins%2C%20minerals%2C%20and%20antioxidants.)\n- **High-performance and clean ingredients:** \n\t- **True Botanicals:** Known for its \"clean\" ingredients and effective, science-backed natural formulations.[[1]](https://makersrow.com/blog/best-clean-beauty-brands/)[[2]](https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=4.%20True%20Botanicals%20%E2%80%93%20High-Performance%20Naturals%20True,are%20central%20to%20their%20clean%20beauty%20identity.)[[3]](https://destinationdeluxe.com/sustainable-skincare-kind-earth/#:~:text=Safe%20and%20natural%2C%20yet%20luxurious%20and%20effective%2C,ingredients%20that%20are%20pure%2C%20potent%2C%20and%20proven.)[[4]](https://www.leapingbunny.org/brand/true-botanicals#:~:text=LIBERATE%20YOUR%20GLOW%20WITH%20WILDLY%20CLEAN%20INGREDIENTS,proven%20to%20work%20at%20the%20highest%20standards.)\n\t- **Drunk Elephant:** A popular brand in the clean beauty space with a focus on ingredient safety and effectiveness.[[1]](https://makersrow.com/blog/best-clean-beauty-brands/)[[2]](https://curology.com/blog/natural-skincare-fact-vs-fiction/#:~:text=Drunk%20Elephant%20Arguably%20the%20most%20popular%20brand,regardless%20of%20their%20natural%20or%20synthetic%20status.)[[3]](https://www.lemon8-app.com/brooklynramer/7396106690024014342?region=us#:~:text=Drunk%20Elephant%2C%20known%20for%20its%20clean%20ingredients,skincare%20that%20is%20both%20effective%20and%20safe.)[[4]](https://www.customfit.ai/blog/50-d2c-beauty-brands-in-usa#:~:text=This%20skincare%20brand%20focuses%20on%20clean%2C%20effective,its%20commitment%20to%20transparency%20and%20results-driven%20products.)\n\t- **Cocokind:** A brand that provides effective, plant-based products and is widely available at retailers like Target and Thrive Market.[[1]](https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.)\n\t- **Honest Beauty:** Founded by Jessica Alba, this brand bans over 2,500 ingredients and is committed to creating effective and safe products.[[1]](https://organicallybecca.com/affordable-clean-beauty-organic-skincare-brands/#:~:text=Cruelty-Free%20%28Some%20are%20vegan,even%20better%20over%20recent%20years!)\n- **Specialty and unique ingredients:** \n\t- **Masama:** Features the potent antioxidant green rooibos extract in all its products, which is known for its protective and healing properties.[[1]](https://www.youtube.com/watch?v=p2KFTXmqObY&t=387)\n\t- **ishga:** An award-winning range from Scotland that uses a potent, mineral-rich seaweed extract.[[1]](https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/organic-skincare/#:~:text=Sustainably%20sourced%2C%20formulated%20and%20manufactured,organic%20and%20sustainably-sourced%20ingredients.)\n\t- **Terme di Saturnia:** Uses a unique ingredient from Italy's thermal springs called Bio-Plancton, which is rich in antioxidants and minerals.[[1]](https://www.theitalyedit.com/natural-skincare-brands/#:~:text=8.,Terme%20di%20Saturnia&text=The%20Ancient%20Romans%20enjoyed%20bathing,leave%20it%20hydrated%20and%20nourished.)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.",
+                              "title": "11 Best Organic Skincare Brands For 2025 - The Good Trade",
+                              "text": "I don't know how much better my skin might look if I had been using serum (I choose not to dwell on the past), but I can say the f..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Condé Nast Traveler",
+                              "domain": "www.cntraveler.com",
+                              "url": "https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.",
+                              "title": "7 Eco-Friendly Skincare Brands to Add to Your Dopp Kit",
+                              "text": "Apr 20, 2025 — Ursa Major takes a well-rounded approach to being mindful of the environment. In collaboration with rePurpose Global,"
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Maker's Row",
+                              "domain": "makersrow.com",
+                              "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                              "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                              "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "observer.com",
+                              "domain": "observer.com",
+                              "url": "https://observer.com/2021/04/best-sustainable-clean-skincare-beauty-brands-to-shop-earth-day/#:~:text=This%20brand%20is%20entirely%20inspired%20by%20the,ingredients%2C%20and%20uses%20recyclable%20packing%20and%20materials.",
+                              "title": "Best Sustainable Clean Skincare Brands to Shop for Earth Day 2021",
+                              "text": "Apr 21, 2021 — This brand is entirely inspired by the ocean, so of course One Ocean Beauty is seriously focused on the environment an..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Acure",
+                              "domain": "acure.com",
+                              "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands",
+                              "title": "2025's Best Clean Skincare Brands – Acure",
+                              "text": "2. OSEA – Seaweed-Based Formulations OSEA has made waves in clean beauty with its marine-based approach. The brand uses sustainabl..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Soil Association",
+                              "domain": "www.soilassociation.org",
+                              "url": "https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/organic-skincare/#:~:text=Sustainably%20sourced%2C%20formulated%20and%20manufactured,organic%20and%20sustainably-sourced%20ingredients.",
+                              "title": "Certified organic skincare - Soil Association",
+                              "text": "Sustainably sourced, formulated and manufactured in the Outer Hebrides, ishga is an award-winning skincare range that blends a min..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Going Zero Waste",
+                              "domain": "www.goingzerowaste.com",
+                              "url": "https://www.goingzerowaste.com/blog/organic-zero-waste-skincare-brands/#:~:text=MY%20DISCLOSURE%20POLICY.-,1.,code%20'GZW-GOLD'.",
+                              "title": "The 20 Best Natural Skin Care Brands to Try - Going Zero Waste",
+                              "text": "Aug 17, 2020 — 1. blendily: Blendily is a women-owned, botanical wellness company based in Portland, Oregon with a staff of esthetici..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Clean Beauty Awards",
+                              "domain": "www.cleanbeautyawards.com",
+                              "url": "https://www.cleanbeautyawards.com/blog/discover-36-must-try-brands-from-canada-for-your-clean-beauty-needs#:~:text=Penny%20Lane%20Organics&text=Their%20products%20are%20created%20based,vitamins%2C%20minerals%2C%20and%20antioxidants.",
+                              "title": "Discover 36 Must-Try Brands from Canada for Your Clean Beauty ...",
+                              "text": "Penny Lane Organics ... Their products are created based on their personal philosophy - if they would not put something in their b..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Acure",
+                              "domain": "acure.com",
+                              "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=4.%20True%20Botanicals%20%E2%80%93%20High-Performance%20Naturals%20True,are%20central%20to%20their%20clean%20beauty%20identity.",
+                              "title": "2025's Best Clean Skincare Brands – Acure",
+                              "text": "4. True Botanicals – High-Performance Naturals True Botanicals blends luxury with natural science, formulating products for sensit..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Destination Deluxe",
+                              "domain": "destinationdeluxe.com",
+                              "url": "https://destinationdeluxe.com/sustainable-skincare-kind-earth/#:~:text=Safe%20and%20natural%2C%20yet%20luxurious%20and%20effective%2C,ingredients%20that%20are%20pure%2C%20potent%2C%20and%20proven.",
+                              "title": "9 Sustainable Skincare Brands That Are Kind to Both You and The Earth",
+                              "text": "Safe and natural, yet luxurious and effective, its ( True Botanicals ) products are created to empower you to take the best care o..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Leaping Bunny",
+                              "domain": "www.leapingbunny.org",
+                              "url": "https://www.leapingbunny.org/brand/true-botanicals#:~:text=LIBERATE%20YOUR%20GLOW%20WITH%20WILDLY%20CLEAN%20INGREDIENTS,proven%20to%20work%20at%20the%20highest%20standards.",
+                              "title": "True Botanicals",
+                              "text": "Aug 3, 2018 — LIBERATE YOUR GLOW WITH WILDLY CLEAN INGREDIENTS THAT WORK. True Botanicals is a luxurious, consciously crafted skincar..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Curology",
+                              "domain": "curology.com",
+                              "url": "https://curology.com/blog/natural-skincare-fact-vs-fiction/#:~:text=Drunk%20Elephant%20Arguably%20the%20most%20popular%20brand,regardless%20of%20their%20natural%20or%20synthetic%20status.",
+                              "title": "Natural skincare: fact vs. fiction",
+                              "text": "Drunk Elephant Arguably the most popular brand showcased by Clean at Sephora, there's a lot to love about Drunk Elephant. When it ..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Lemon 8",
+                              "domain": "www.lemon8-app.com",
+                              "url": "https://www.lemon8-app.com/brooklynramer/7396106690024014342?region=us#:~:text=Drunk%20Elephant%2C%20known%20for%20its%20clean%20ingredients,skincare%20that%20is%20both%20effective%20and%20safe.",
+                              "title": "Top 5 Preppy Skincare Brands for Radiant Skin! 🌸🍋✨",
+                              "text": "Jul 26, 2024 — Drunk Elephant, known for its clean ingredients and commitment to transparency, offers a range of products designed to..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "CustomFit.ai",
+                              "domain": "www.customfit.ai",
+                              "url": "https://www.customfit.ai/blog/50-d2c-beauty-brands-in-usa#:~:text=This%20skincare%20brand%20focuses%20on%20clean%2C%20effective,its%20commitment%20to%20transparency%20and%20results-driven%20products.",
+                              "title": "The Ultimate List: 50 D2C Beauty Brands in USA",
+                              "text": "This skincare brand focuses on clean, effective ingredients that benefit the skin's health. Drunk Elephant has quickly risen to pr..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Organically Becca",
+                              "domain": "organicallybecca.com",
+                              "url": "https://organicallybecca.com/affordable-clean-beauty-organic-skincare-brands/#:~:text=Cruelty-Free%20(Some%20are%20vegan,even%20better%20over%20recent%20years!",
+                              "title": "23+ Affordable Clean Beauty & Skincare Brands • Organically Becca",
+                              "text": "Jan 3, 2023 — Cruelty-Free (Some are vegan) • EWG Verified You've likely heard of Honest! They were founded by actress Jessica Alba i..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "YouTube ·",
+                              "domain": "www.youtube.com",
+                              "url": "https://www.youtube.com/watch?v=p2KFTXmqObY&t=387",
+                              "title": "My Top 5 Skincare Brands + Their Top 2 Products",
+                              "text": "Aug 16, 2024 — so this lives on my nightstand. and is oftentimes the very last thing I apply to my face before I go to bed. i love an..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Italy Edit",
+                              "domain": "www.theitalyedit.com",
+                              "url": "https://www.theitalyedit.com/natural-skincare-brands/#:~:text=8.,Terme%20di%20Saturnia&text=The%20Ancient%20Romans%20enjoyed%20bathing,leave%20it%20hydrated%20and%20nourished.",
+                              "title": "Top 10 Italian Natural Skincare Brands - The Italy Edit",
+                              "text": "Mar 18, 2024 — 8. Terme di Saturnia. ... The Ancient Romans enjoyed bathing in Italy's thermal springs centuries ago due to their hea..."
+                            }
+                          ]
+                        }
+                      ],
+                      "references": [
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands/#:~:text=I%20don't%20know%20how,office%2C%20and%20uses%20recyclable%20packaging.",
+                          "title": "11 Best Organic Skincare Brands For 2025 - The Good Trade",
+                          "text": "I don't know how much better my skin might look if I had been using serum (I choose not to dwell on the past), but I can say the f..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Italy Edit",
+                          "domain": "www.theitalyedit.com",
+                          "url": "https://www.theitalyedit.com/natural-skincare-brands/#:~:text=8.,Terme%20di%20Saturnia&text=The%20Ancient%20Romans%20enjoyed%20bathing,leave%20it%20hydrated%20and%20nourished.",
+                          "title": "Top 10 Italian Natural Skincare Brands - The Italy Edit",
+                          "text": "Mar 18, 2024 — 8. Terme di Saturnia. ... The Ancient Romans enjoyed bathing in Italy's thermal springs centuries ago due to their hea..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Going Zero Waste",
+                          "domain": "www.goingzerowaste.com",
+                          "url": "https://www.goingzerowaste.com/blog/organic-zero-waste-skincare-brands/#:~:text=MY%20DISCLOSURE%20POLICY.-,1.,code%20'GZW-GOLD'.",
+                          "title": "The 20 Best Natural Skin Care Brands to Try - Going Zero Waste",
+                          "text": "Aug 17, 2020 — 1. blendily: Blendily is a women-owned, botanical wellness company based in Portland, Oregon with a staff of esthetici..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "YouTube ·",
+                          "domain": "www.youtube.com",
+                          "url": "https://www.youtube.com/watch?v=p2KFTXmqObY&t=387",
+                          "title": "My Top 5 Skincare Brands + Their Top 2 Products",
+                          "text": "Aug 16, 2024 — so this lives on my nightstand. and is oftentimes the very last thing I apply to my face before I go to bed. i love an..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Clean Beauty Awards",
+                          "domain": "www.cleanbeautyawards.com",
+                          "url": "https://www.cleanbeautyawards.com/blog/discover-36-must-try-brands-from-canada-for-your-clean-beauty-needs#:~:text=Penny%20Lane%20Organics&text=Their%20products%20are%20created%20based,vitamins%2C%20minerals%2C%20and%20antioxidants.",
+                          "title": "Discover 36 Must-Try Brands from Canada for Your Clean Beauty ...",
+                          "text": "Penny Lane Organics ... Their products are created based on their personal philosophy - if they would not put something in their b..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Organically Becca",
+                          "domain": "organicallybecca.com",
+                          "url": "https://organicallybecca.com/affordable-clean-beauty-organic-skincare-brands/#:~:text=Cruelty-Free%20(Some%20are%20vegan,even%20better%20over%20recent%20years!",
+                          "title": "23+ Affordable Clean Beauty & Skincare Brands • Organically Becca",
+                          "text": "Jan 3, 2023 — Cruelty-Free (Some are vegan) • EWG Verified You've likely heard of Honest! They were founded by actress Jessica Alba i..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Condé Nast Traveler",
+                          "domain": "www.cntraveler.com",
+                          "url": "https://www.cntraveler.com/story/best-natural-skincare-beauty-products#:~:text=Ursa%20Major%20takes%20a%20well,improve%20the%20skincare%20entire%20industry.",
+                          "title": "7 Eco-Friendly Skincare Brands to Add to Your Dopp Kit",
+                          "text": "Apr 20, 2025 — Ursa Major takes a well-rounded approach to being mindful of the environment. In collaboration with rePurpose Global,"
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Maker's Row",
+                          "domain": "makersrow.com",
+                          "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                          "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                          "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Soil Association",
+                          "domain": "www.soilassociation.org",
+                          "url": "https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/organic-skincare/#:~:text=Sustainably%20sourced%2C%20formulated%20and%20manufactured,organic%20and%20sustainably-sourced%20ingredients.",
+                          "title": "Certified organic skincare - Soil Association",
+                          "text": "Sustainably sourced, formulated and manufactured in the Outer Hebrides, ishga is an award-winning skincare range that blends a min..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "observer.com",
+                          "domain": "observer.com",
+                          "url": "https://observer.com/2021/04/best-sustainable-clean-skincare-beauty-brands-to-shop-earth-day/#:~:text=This%20brand%20is%20entirely%20inspired%20by%20the,ingredients%2C%20and%20uses%20recyclable%20packing%20and%20materials.",
+                          "title": "Best Sustainable Clean Skincare Brands to Shop for Earth Day 2021",
+                          "text": "Apr 21, 2021 — This brand is entirely inspired by the ocean, so of course One Ocean Beauty is seriously focused on the environment an..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Curology",
+                          "domain": "curology.com",
+                          "url": "https://curology.com/blog/natural-skincare-fact-vs-fiction/#:~:text=Drunk%20Elephant%20Arguably%20the%20most%20popular%20brand,regardless%20of%20their%20natural%20or%20synthetic%20status.",
+                          "title": "Natural skincare: fact vs. fiction",
+                          "text": "Drunk Elephant Arguably the most popular brand showcased by Clean at Sephora, there's a lot to love about Drunk Elephant. When it ..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Acure",
+                          "domain": "acure.com",
+                          "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=4.%20True%20Botanicals%20%E2%80%93%20High-Performance%20Naturals%20True,are%20central%20to%20their%20clean%20beauty%20identity.",
+                          "title": "2025's Best Clean Skincare Brands – Acure",
+                          "text": "4. True Botanicals – High-Performance Naturals True Botanicals blends luxury with natural science, formulating products for sensit..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Acure",
+                          "domain": "acure.com",
+                          "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands",
+                          "title": "2025's Best Clean Skincare Brands – Acure",
+                          "text": "2. OSEA – Seaweed-Based Formulations OSEA has made waves in clean beauty with its marine-based approach. The brand uses sustainabl..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Destination Deluxe",
+                          "domain": "destinationdeluxe.com",
+                          "url": "https://destinationdeluxe.com/sustainable-skincare-kind-earth/#:~:text=Safe%20and%20natural%2C%20yet%20luxurious%20and%20effective%2C,ingredients%20that%20are%20pure%2C%20potent%2C%20and%20proven.",
+                          "title": "9 Sustainable Skincare Brands That Are Kind to Both You and The Earth",
+                          "text": "Safe and natural, yet luxurious and effective, its ( True Botanicals ) products are created to empower you to take the best care o..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Lemon 8",
+                          "domain": "www.lemon8-app.com",
+                          "url": "https://www.lemon8-app.com/brooklynramer/7396106690024014342?region=us#:~:text=Drunk%20Elephant%2C%20known%20for%20its%20clean%20ingredients,skincare%20that%20is%20both%20effective%20and%20safe.",
+                          "title": "Top 5 Preppy Skincare Brands for Radiant Skin! 🌸🍋✨",
+                          "text": "Jul 26, 2024 — Drunk Elephant, known for its clean ingredients and commitment to transparency, offers a range of products designed to..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "CustomFit.ai",
+                          "domain": "www.customfit.ai",
+                          "url": "https://www.customfit.ai/blog/50-d2c-beauty-brands-in-usa#:~:text=This%20skincare%20brand%20focuses%20on%20clean%2C%20effective,its%20commitment%20to%20transparency%20and%20results-driven%20products.",
+                          "title": "The Ultimate List: 50 D2C Beauty Brands in USA",
+                          "text": "This skincare brand focuses on clean, effective ingredients that benefit the skin's health. Drunk Elephant has quickly risen to pr..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Leaping Bunny",
+                          "domain": "www.leapingbunny.org",
+                          "url": "https://www.leapingbunny.org/brand/true-botanicals#:~:text=LIBERATE%20YOUR%20GLOW%20WITH%20WILDLY%20CLEAN%20INGREDIENTS,proven%20to%20work%20at%20the%20highest%20standards.",
+                          "title": "True Botanicals",
+                          "text": "Aug 3, 2018 — LIBERATE YOUR GLOW WITH WILDLY CLEAN INGREDIENTS THAT WORK. True Botanicals is a luxurious, consciously crafted skincar..."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Which cosmetic brand is chemical free?",
+                  "seed_question": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+                  "expanded_element": [
+                    {
+                      "type": "people_also_ask_ai_overview_expanded_element",
+                      "items": [
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": null,
+                          "text": "Non-toxic beauty brands include 100% PURE, Juice Beauty, Kosas, ILIA, and W3LL People, which focus on using clean, high-quality ingredients and avoiding common toxins like parabens and phthalates. Other brands such as Drunk Elephant, Youth to the People, and Herbivore Botanicals are known for their \"clean beauty\" or \"natural\" formulas.",
+                          "markdown": "Non-toxic beauty brands include `100% PURE, Juice Beauty, Kosas, ILIA, and W3LL People` , which focus on using clean, high-quality ingredients and avoiding common toxins like parabens and phthalates.Other brands such as Drunk Elephant, Youth to the People, and Herbivore Botanicals are known for their \"clean beauty\" or \"natural\" formulas.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/)[[2]](https://www.julesacree.com/all/a-cosmetics-brand-you-must-try-100-pure-organic-and-cruelty-free#:~:text=100%25%20PURE%20is%20an%20organic%20cosmetics%20brand,toxins.%20It%20is%20purely%20vegan%20and%20cruelty-free.)[[3]](https://makersrow.com/blog/best-clean-beauty-brands/)[[4]](https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/",
+                              "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                              "text": "Oct 24, 2025 —  * ILIA. 1% for the planet. Cruelty free. ... * Jones Road. Cruelty free. Eco friendly packaging. ... * Well People. A..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Jules Acree",
+                              "domain": "www.julesacree.com",
+                              "url": "https://www.julesacree.com/all/a-cosmetics-brand-you-must-try-100-pure-organic-and-cruelty-free#:~:text=100%25%20PURE%20is%20an%20organic%20cosmetics%20brand,toxins.%20It%20is%20purely%20vegan%20and%20cruelty-free.",
+                              "title": "A Company to Know: 100% PURE, Organic, and Vegan Cosmetics Brand that I Love — Jules Acree",
+                              "text": "100% PURE is an organic cosmetics brand made in the USA, and it is completely free of all harmful toxins. Made with only the highe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Maker's Row",
+                              "domain": "makersrow.com",
+                              "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                              "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                              "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Ubuy Zambia",
+                              "domain": "www.ubuy.com.zm",
+                              "url": "https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.",
+                              "title": "Buy Juice Beauty Light-Diffusing Dust: 05 Buff at Ubuy Zambia",
+                              "text": "Juice Beauty is one of the leading natural skincare brands, known for their commitment to creating organic beauty cosmetics that a..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "Examples of non-toxic beauty brands",
+                          "text": "100% PURE : An American-made, organic cosmetics brand that avoids artificial colors, fragrances, and preservatives. Juice Beauty : Known for organic, cruelty-free, and vegan products free from harmful chemicals. Kosas : Offers non-toxic makeup products with a focus on clean ingredients. ILIA : A cruelty-free brand committed to clean beauty solutions. W3LL People : An American-made brand that is cruelty-free and focuses on non-toxic formulas. Drunk Elephant : A popular clean beauty brand known for its effective skincare. Youth to the People : A brand focused on \"clean beauty\" skincare. Herbivore Botanicals : A brand that formulates products with natural ingredients. Alima Pure : A brand from Oregon that uses only clean ingredients and is free from parabens and other harmful chemicals. RMS Beauty : A cruelty-free and eco-friendly brand focused on clean ingredients.",
+                          "markdown": "- **[100% PURE](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=100%25+PURE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIqwEQAQ):** An American-made, organic cosmetics brand that avoids artificial colors, fragrances, and preservatives.[[1]](https://www.julesacree.com/all/a-cosmetics-brand-you-must-try-100-pure-organic-and-cruelty-free#:~:text=100%25%20PURE%20is%20an%20organic%20cosmetics%20brand,toxins.%20It%20is%20purely%20vegan%20and%20cruelty-free.)\n- **[Juice Beauty](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Juice+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIuAEQAQ):** Known for organic, cruelty-free, and vegan products free from harmful chemicals.[[1]](https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.)\n- **[Kosas](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Kosas&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIyQEQAQ):** Offers non-toxic makeup products with a focus on clean ingredients.[[1]](https://bloomagency.in/20-best-shopify-health-beauty-stores-to-shop-now/#:~:text=Kosas%20sells%20clean%2C%20non-toxic%20beauty%20products%2C%20which,who%20prefer%20a%20healthy%20approach%20to%20makeup.)\n- **[ILIA](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=ILIA&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI1wIQAQ):** A cruelty-free brand committed to clean beauty solutions.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/)\n- **[W3LL People](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=W3LL+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI2QEQAQ):** An American-made brand that is cruelty-free and focuses on non-toxic formulas.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/)\n- **[Drunk Elephant](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Drunk+Elephant&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIsAIQAQ):** A popular clean beauty brand known for its effective skincare.[[1]](https://makersrow.com/blog/best-clean-beauty-brands/)[[2]](https://www.katemundo.com/clean-beauty-skincare/#:~:text=I%20have%20been%20interested%20in%20trying%20Drunk,falls%20within%20the%20clean%20beauty%20skincare%20category.)[[3]](https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.)\n- **[Youth to the People](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Youth+to+the+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI7QIQAQ):** A brand focused on \"clean beauty\" skincare.[[1]](https://makersrow.com/blog/best-clean-beauty-brands/)\n- **[Herbivore Botanicals](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Herbivore+Botanicals&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI-gIQAQ):** A brand that formulates products with natural ingredients.[[1]](https://makersrow.com/blog/best-clean-beauty-brands/)[[2]](https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=3.%20Herbivore%20Botanicals%20%E2%80%93%20Minimalist%20and%20Natural,transparent%20ingredient%20lists%20reflects%20their%20clean%20philosophy.)[[3]](https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.)\n- **[Alima Pure](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Alima+Pure&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI6wEQAQ):** A brand from Oregon that uses only clean ingredients and is free from parabens and other harmful chemicals.[[1]](https://theecodesk.com/zero-waste-cosmetics/#:~:text=Alima%20Pure%20Alima%20Pure%20is%20a%20clean%2C,from%20parabens%20and%20many%20other%20harmful%20chemicals.)\n- **[RMS Beauty](https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=RMS+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI_wEQAQ):** A cruelty-free and eco-friendly brand focused on clean ingredients.[[1]](https://www.thegoodtrade.com/features/clean-organic-makeup-brands/)[[2]](https://bloomagency.in/20-best-shopify-health-beauty-stores-to-shop-now/#:~:text=Kosas%20sells%20clean%2C%20non-toxic%20beauty%20products%2C%20which,who%20prefer%20a%20healthy%20approach%20to%20makeup.)[[3]](https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.)",
+                          "links": [
+                            {
+                              "type": "link_element",
+                              "title": "100% PURE",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=100%25+PURE&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIqwEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Juice Beauty",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Juice+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIuAEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Kosas",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Kosas&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIyQEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "ILIA",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=ILIA&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI1wIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "W3LL People",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=W3LL+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI2QEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Drunk Elephant",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Drunk+Elephant&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUIsAIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Youth to the People",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Youth+to+the+People&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI7QIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Herbivore Botanicals",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Herbivore+Botanicals&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI-gIQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "Alima Pure",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=Alima+Pure&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI6wEQAQ",
+                              "domain": "www.google.com"
+                            },
+                            {
+                              "type": "link_element",
+                              "title": "RMS Beauty",
+                              "description": null,
+                              "url": "https://www.google.com/search?sca_esv=b51b2d73c9f7d5a8&hl=en&gl=US&q=RMS+Beauty&sa=X&ved=2ahUKEwiI4eL3p-yQAxX6bvEDHZ0oLQsQxccNegUI_wEQAQ",
+                              "domain": "www.google.com"
+                            }
+                          ],
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Jules Acree",
+                              "domain": "www.julesacree.com",
+                              "url": "https://www.julesacree.com/all/a-cosmetics-brand-you-must-try-100-pure-organic-and-cruelty-free#:~:text=100%25%20PURE%20is%20an%20organic%20cosmetics%20brand,toxins.%20It%20is%20purely%20vegan%20and%20cruelty-free.",
+                              "title": "A Company to Know: 100% PURE, Organic, and Vegan Cosmetics Brand that I Love — Jules Acree",
+                              "text": "100% PURE is an organic cosmetics brand made in the USA, and it is completely free of all harmful toxins. Made with only the highe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Ubuy Zambia",
+                              "domain": "www.ubuy.com.zm",
+                              "url": "https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.",
+                              "title": "Buy Juice Beauty Light-Diffusing Dust: 05 Buff at Ubuy Zambia",
+                              "text": "Juice Beauty is one of the leading natural skincare brands, known for their commitment to creating organic beauty cosmetics that a..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "bloomagency.in",
+                              "domain": "bloomagency.in",
+                              "url": "https://bloomagency.in/20-best-shopify-health-beauty-stores-to-shop-now/#:~:text=Kosas%20sells%20clean%2C%20non-toxic%20beauty%20products%2C%20which,who%20prefer%20a%20healthy%20approach%20to%20makeup.",
+                              "title": "20 Best Shopify Health & Beauty Stores to Shop Now",
+                              "text": "Nov 7, 2024 — Kosas sells clean, non-toxic beauty products, which include foundations, blushes, and lipsticks. Their Shopify store hi..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/",
+                              "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                              "text": "Oct 24, 2025 —  * ILIA. 1% for the planet. Cruelty free. ... * Jones Road. Cruelty free. Eco friendly packaging. ... * Well People. A..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Maker's Row",
+                              "domain": "makersrow.com",
+                              "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                              "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                              "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "katemundo.com",
+                              "domain": "www.katemundo.com",
+                              "url": "https://www.katemundo.com/clean-beauty-skincare/#:~:text=I%20have%20been%20interested%20in%20trying%20Drunk,falls%20within%20the%20clean%20beauty%20skincare%20category.",
+                              "title": "My Favorite Clean Beauty Skincare",
+                              "text": "Nov 7, 2018 — I have been interested in trying Drunk Elephant skincare for a while now. Not only because of the reviews I've read pra..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Acure",
+                              "domain": "acure.com",
+                              "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=3.%20Herbivore%20Botanicals%20%E2%80%93%20Minimalist%20and%20Natural,transparent%20ingredient%20lists%20reflects%20their%20clean%20philosophy.",
+                              "title": "2025's Best Clean Skincare Brands – Acure",
+                              "text": "3. Herbivore Botanicals – Minimalist and Natural Known for its beautiful aesthetic and raw, plant-based formulations, Herbivore Bo..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "theecodesk.com",
+                              "domain": "theecodesk.com",
+                              "url": "https://theecodesk.com/zero-waste-cosmetics/#:~:text=Alima%20Pure%20Alima%20Pure%20is%20a%20clean%2C,from%20parabens%20and%20many%20other%20harmful%20chemicals.",
+                              "title": "14 Zero Waste Cosmetics Brands You Need to Know About",
+                              "text": "Alima Pure Alima Pure is a clean, non-toxic and natural brand from Oregon, USA. Kate founded the brand in 2004 from her attic and ..."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ai_overview_element",
+                          "position": "left",
+                          "title": "How to identify non-toxic brands",
+                          "text": "Look for specific certifications: Look for seals from organizations like EWG Verified, USDA Organic, Leaping Bunny, Made Safe, or Ecocert to ensure products meet high standards for ingredient safety and sourcing. Check the ingredient list: Brands committed to being non-toxic will often state that their products are free from ingredients like parabens, phthalates, and formaldehyde. Read brand commitments: Many brands list their clean beauty standards and ingredient philosophies on their websites. For example, bareMinerals explicitly states the ingredients they exclude from their products.",
+                          "markdown": "- **Look for specific certifications:** Look for seals from organizations like EWG Verified, USDA Organic, Leaping Bunny, Made Safe, or Ecocert to ensure products meet high standards for ingredient safety and sourcing.[[1]](https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Certifications%20like%20EWG%20Verified%2C%20Made,for%20ingredient%20safety%20and%20sourcing.)[[2]](https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/)\n- **Check the ingredient list:** Brands committed to being non-toxic will often state that their products are free from ingredients like parabens, phthalates, and formaldehyde.[[1]](https://thedaleydose.com/non-toxic-makeup/)[[2]](https://kirkfreeport.net/bareminerals/about-clean-beauty/#:~:text=Every%20bareMinerals%20product%20is%20100,performance%20%E2%80%94%20that's%20CLEAN%20WITHOUT%20COMPROMISE.)\n- **Read brand commitments:** Many brands list their clean beauty standards and ingredient philosophies on their websites.For example, bareMinerals explicitly states the ingredients they exclude from their products.[[1]](https://theaologysalon.com/the-rise-of-sustainable-beauty-products-how-to-get-started/#:~:text=Many%20online%20stores%20specialize%20in%20sustainable%20beauty,and%20certifications%2C%20helping%20consumers%20make%20informed%20choices.)[[2]](https://kirkfreeport.net/bareminerals/about-clean-beauty/#:~:text=Every%20bareMinerals%20product%20is%20100,performance%20%E2%80%94%20that's%20CLEAN%20WITHOUT%20COMPROMISE.)[[3]](https://www.mademoiselle-bio.com/en/vegan-make-up/#:~:text=Ingredient%20lists:%20Check%20the%20ingredients%20list.%20A,on%20their%20website%20or%20in%20their%20communications.)",
+                          "links": null,
+                          "images": null,
+                          "references": [
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Certifications%20like%20EWG%20Verified%2C%20Made,for%20ingredient%20safety%20and%20sourcing.",
+                              "title": "10 Best Natural Foundations With Non Toxic Ingredients - The Good Trade",
+                              "text": "Oct 24, 2025 — Certifications like EWG Verified, Made Safe, USDA Organic, or Ecocert can help you identify products that meet strict ..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Good Trade",
+                              "domain": "www.thegoodtrade.com",
+                              "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/",
+                              "title": "10 Clean Makeup Brands For Mature Skin In 2025 - The Good Trade",
+                              "text": "Sep 9, 2025 —  What are the relevant certifications to look out for? * EWG Verified: Meets Environmental Working Group's strict stand..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "The Daley Dose",
+                              "domain": "thedaleydose.com",
+                              "url": "https://thedaleydose.com/non-toxic-makeup/",
+                              "title": "My Favorite Non-Toxic Makeup Products - The Daley Dose",
+                              "text": "Which Ingredients in Makeup Are Toxic? * Formaldehyde. * Paraformaldehyde. * Isobutyl and isopropyl parabens. * M- and o-phenylen..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Kirk Freeport",
+                              "domain": "kirkfreeport.net",
+                              "url": "https://kirkfreeport.net/bareminerals/about-clean-beauty/#:~:text=Every%20bareMinerals%20product%20is%20100,performance%20%E2%80%94%20that's%20CLEAN%20WITHOUT%20COMPROMISE.",
+                              "title": "About Clean Beauty - Kirk Freeport",
+                              "text": "Every bareMinerals product is 100% free of parabens, phthalates, formaldehyde, chemical sunscreens, triclosan, triclocarban, propy..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Theaology Salon & Day Spa",
+                              "domain": "theaologysalon.com",
+                              "url": "https://theaologysalon.com/the-rise-of-sustainable-beauty-products-how-to-get-started/#:~:text=Many%20online%20stores%20specialize%20in%20sustainable%20beauty,and%20certifications%2C%20helping%20consumers%20make%20informed%20choices.",
+                              "title": "The Rise of Sustainable Beauty Products: How to Get Started",
+                              "text": "Mar 13, 2025 — Many online stores specialize in sustainable beauty products, offering a wide range of environmentally friendly beauty..."
+                            },
+                            {
+                              "type": "ai_overview_reference",
+                              "position": "left",
+                              "source": "Mademoiselle bio",
+                              "domain": "www.mademoiselle-bio.com",
+                              "url": "https://www.mademoiselle-bio.com/en/vegan-make-up/#:~:text=Ingredient%20lists:%20Check%20the%20ingredients%20list.%20A,on%20their%20website%20or%20in%20their%20communications.",
+                              "title": "Vegan makeup 🍃",
+                              "text": "Ingredient lists: Check the ingredients list. A vegan product will not contain ingredients of animal origin such as lanolin, colla..."
+                            }
+                          ]
+                        }
+                      ],
+                      "references": [
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/clean-organic-makeup-brands/",
+                          "title": "11 Best Clean And Non Toxic Makeup Brands (2025) - The Good Trade",
+                          "text": "Oct 24, 2025 —  * ILIA. 1% for the planet. Cruelty free. ... * Jones Road. Cruelty free. Eco friendly packaging. ... * Well People. A..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/organic-and-natural-foundations-for-every-skin-type/#:~:text=Certifications%20like%20EWG%20Verified%2C%20Made,for%20ingredient%20safety%20and%20sourcing.",
+                          "title": "10 Best Natural Foundations With Non Toxic Ingredients - The Good Trade",
+                          "text": "Oct 24, 2025 — Certifications like EWG Verified, Made Safe, USDA Organic, or Ecocert can help you identify products that meet strict ..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Daley Dose",
+                          "domain": "thedaleydose.com",
+                          "url": "https://thedaleydose.com/non-toxic-makeup/",
+                          "title": "My Favorite Non-Toxic Makeup Products - The Daley Dose",
+                          "text": "Which Ingredients in Makeup Are Toxic? * Formaldehyde. * Paraformaldehyde. * Isobutyl and isopropyl parabens. * M- and o-phenylen..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "The Good Trade",
+                          "domain": "www.thegoodtrade.com",
+                          "url": "https://www.thegoodtrade.com/features/natural-makeup-for-mature-skin/",
+                          "title": "10 Clean Makeup Brands For Mature Skin In 2025 - The Good Trade",
+                          "text": "Sep 9, 2025 —  What are the relevant certifications to look out for? * EWG Verified: Meets Environmental Working Group's strict stand..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Jules Acree",
+                          "domain": "www.julesacree.com",
+                          "url": "https://www.julesacree.com/all/a-cosmetics-brand-you-must-try-100-pure-organic-and-cruelty-free#:~:text=100%25%20PURE%20is%20an%20organic%20cosmetics%20brand,toxins.%20It%20is%20purely%20vegan%20and%20cruelty-free.",
+                          "title": "A Company to Know: 100% PURE, Organic, and Vegan Cosmetics Brand that I Love — Jules Acree",
+                          "text": "100% PURE is an organic cosmetics brand made in the USA, and it is completely free of all harmful toxins. Made with only the highe..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Maker's Row",
+                          "domain": "makersrow.com",
+                          "url": "https://makersrow.com/blog/best-clean-beauty-brands/",
+                          "title": "Best Clean Beauty Brands | Top 21 Clean Skincare Brands 2025",
+                          "text": "Jun 16, 2025 —  Best Clean Beauty Brands: Top 21 Clean Skincare Brands (Facts & FAQs) * Drunk Elephant. * Youth to the People. * Supe..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Theaology Salon & Day Spa",
+                          "domain": "theaologysalon.com",
+                          "url": "https://theaologysalon.com/the-rise-of-sustainable-beauty-products-how-to-get-started/#:~:text=Many%20online%20stores%20specialize%20in%20sustainable%20beauty,and%20certifications%2C%20helping%20consumers%20make%20informed%20choices.",
+                          "title": "The Rise of Sustainable Beauty Products: How to Get Started",
+                          "text": "Mar 13, 2025 — Many online stores specialize in sustainable beauty products, offering a wide range of environmentally friendly beauty..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "theecodesk.com",
+                          "domain": "theecodesk.com",
+                          "url": "https://theecodesk.com/zero-waste-cosmetics/#:~:text=Alima%20Pure%20Alima%20Pure%20is%20a%20clean%2C,from%20parabens%20and%20many%20other%20harmful%20chemicals.",
+                          "title": "14 Zero Waste Cosmetics Brands You Need to Know About",
+                          "text": "Alima Pure Alima Pure is a clean, non-toxic and natural brand from Oregon, USA. Kate founded the brand in 2004 from her attic and ..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Acure",
+                          "domain": "acure.com",
+                          "url": "https://acure.com/blogs/acure/2025s-best-clean-skincare-brands#:~:text=3.%20Herbivore%20Botanicals%20%E2%80%93%20Minimalist%20and%20Natural,transparent%20ingredient%20lists%20reflects%20their%20clean%20philosophy.",
+                          "title": "2025's Best Clean Skincare Brands – Acure",
+                          "text": "3. Herbivore Botanicals – Minimalist and Natural Known for its beautiful aesthetic and raw, plant-based formulations, Herbivore Bo..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "bloomagency.in",
+                          "domain": "bloomagency.in",
+                          "url": "https://bloomagency.in/20-best-shopify-health-beauty-stores-to-shop-now/#:~:text=Kosas%20sells%20clean%2C%20non-toxic%20beauty%20products%2C%20which,who%20prefer%20a%20healthy%20approach%20to%20makeup.",
+                          "title": "20 Best Shopify Health & Beauty Stores to Shop Now",
+                          "text": "Nov 7, 2024 — Kosas sells clean, non-toxic beauty products, which include foundations, blushes, and lipsticks. Their Shopify store hi..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Kirk Freeport",
+                          "domain": "kirkfreeport.net",
+                          "url": "https://kirkfreeport.net/bareminerals/about-clean-beauty/#:~:text=Every%20bareMinerals%20product%20is%20100,performance%20%E2%80%94%20that's%20CLEAN%20WITHOUT%20COMPROMISE.",
+                          "title": "About Clean Beauty - Kirk Freeport",
+                          "text": "Every bareMinerals product is 100% free of parabens, phthalates, formaldehyde, chemical sunscreens, triclosan, triclocarban, propy..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "katemundo.com",
+                          "domain": "www.katemundo.com",
+                          "url": "https://www.katemundo.com/clean-beauty-skincare/#:~:text=I%20have%20been%20interested%20in%20trying%20Drunk,falls%20within%20the%20clean%20beauty%20skincare%20category.",
+                          "title": "My Favorite Clean Beauty Skincare",
+                          "text": "Nov 7, 2018 — I have been interested in trying Drunk Elephant skincare for a while now. Not only because of the reviews I've read pra..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Mademoiselle bio",
+                          "domain": "www.mademoiselle-bio.com",
+                          "url": "https://www.mademoiselle-bio.com/en/vegan-make-up/#:~:text=Ingredient%20lists:%20Check%20the%20ingredients%20list.%20A,on%20their%20website%20or%20in%20their%20communications.",
+                          "title": "Vegan makeup 🍃",
+                          "text": "Ingredient lists: Check the ingredients list. A vegan product will not contain ingredients of animal origin such as lanolin, colla..."
+                        },
+                        {
+                          "type": "ai_overview_reference",
+                          "source": "Ubuy Zambia",
+                          "domain": "www.ubuy.com.zm",
+                          "url": "https://www.ubuy.com.zm/product/48KEU6ESG-juice-beauty-phyto-pigments-light-diffusing-dust-rosy-for-luxury-beauty-0-24-fl-oz#:~:text=Juice%20Beauty%20is%20one%20of%20the%20leading,their%20products%20are%20free%20from%20harmful%20chemicals.",
+                          "title": "Buy Juice Beauty Light-Diffusing Dust: 05 Buff at Ubuy Zambia",
+                          "text": "Juice Beauty is one of the leading natural skincare brands, known for their commitment to creating organic beauty cosmetics that a..."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 9,
+              "rank_absolute": 10,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]/div[1]",
+              "domain": "ereperez.com",
+              "title": "Ere Perez Natural Cosmetics",
+              "url": "https://ereperez.com/en-us?srsltid=AfmBOoqY2TmxegpwwBwd6rO5RLCxjlTfFPab3sEK2NyBtGfJf0UKVDDT",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://ereperez.com › en-us",
+              "website_name": "Ere Perez Natural Cosmetics",
+              "is_image": true,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "Skincare and makeup with powerful botanicals and superfoods. Enjoy our fuss-free sustainable options for luminous skin and a healthy planet.",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "natural cosmetics from ereperez.com",
+                  "url": "https://ereperez.com/en-us?srsltid=AfmBOoqY2TmxegpwwBwd6rO5RLCxjlTfFPab3sEK2NyBtGfJf0UKVDDT",
+                  "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdKZvH6c34NgB4-rMPtLko1jj6Z_p-nMWG6n9iNb5lppVUgYnik1wd&usqp=CAE&s=10"
+                }
+              ],
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": [
+                "Skincare and makeup with powerful botanicals and superfoods"
+              ],
+              "links": null,
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "video",
+              "rank_group": 1,
+              "rank_absolute": 11,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[21]/div[1]",
+              "items": [
+                {
+                  "type": "video_element",
+                  "source": "YouTube",
+                  "title": "My All-Natural Skincare Routine as a Licensed Esthetician",
+                  "timestamp": "2025-10-29 09:36:17 +00:00",
+                  "url": "https://www.youtube.com/watch?v=l3ezyzKGuOM"
+                },
+                {
+                  "type": "video_element",
+                  "source": "Instagram",
+                  "title": "Mastering Natural Makeup Looks with CC Plus Nude Glow",
+                  "timestamp": "2025-10-22 09:36:17 +00:00",
+                  "url": "https://www.instagram.com/reel/DQCLZFFDH_X/"
+                },
+                {
+                  "type": "video_element",
+                  "source": "YouTube",
+                  "title": "NATURAL Beauty Products You Never Knew Existed!",
+                  "timestamp": "2025-05-25 00:00:00 +00:00",
+                  "url": "https://www.youtube.com/watch?v=vhr65JrmtV4"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 10,
+              "rank_absolute": 12,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]/div[1]",
+              "domain": "www.makingcosmetics.com",
+              "title": "Wholesale Cosmetic Ingredients Supplier: Natural ...",
+              "url": "https://www.makingcosmetics.com/",
+              "cache_url": null,
+              "related_search_url": null,
+              "breadcrumb": "https://www.makingcosmetics.com",
+              "website_name": "Making Cosmetics",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "is_malicious": false,
+              "is_web_story": false,
+              "description": "Looking for a unique cosmetic formula made specifically for your needs? Let our formulators do the work. We create all kinds of custom formulas for skin and ...",
+              "pre_snippet": null,
+              "extended_snippet": null,
+              "images": null,
+              "amp_version": false,
+              "rating": null,
+              "price": null,
+              "highlighted": [
+                "cosmetic"
+              ],
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Cosmetic Formulas",
+                  "description": null,
+                  "url": "https://www.makingcosmetics.com/Formulas_ep_5.html?lang=en_US",
+                  "domain": "www.makingcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Ingredients AZ",
+                  "description": null,
+                  "url": "https://www.makingcosmetics.com/Ingredients-A-Z_ep_1.html?lang=en_US",
+                  "domain": "www.makingcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Bases",
+                  "description": null,
+                  "url": "https://www.makingcosmetics.com/search?lang=en_US&cgid=Bases",
+                  "domain": "www.makingcosmetics.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Starter Kits",
+                  "description": null,
+                  "url": "https://www.makingcosmetics.com/search?lang=en_US&cgid=Starter-Kits",
+                  "domain": "www.makingcosmetics.com"
+                }
+              ],
+              "faq": null,
+              "extended_people_also_search": null,
+              "about_this_result": null,
+              "related_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "discussions_and_forums",
+              "rank_group": 1,
+              "rank_absolute": 13,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[25]/div[1]",
+              "title": "Discussions and forums",
+              "items": [
+                {
+                  "type": "discussions_and_forums_element",
+                  "title": "What are your favorite natural cosmetic products and why?",
+                  "url": "https://www.reddit.com/r/beauty/comments/1lcn0wf/what_are_your_favorite_natural_cosmetic_products/",
+                  "domain": "www.reddit.com",
+                  "source": "Reddit",
+                  "description": null,
+                  "timestamp": "2025-07-12 09:36:17 +00:00",
+                  "posts_count": 7
+                },
+                {
+                  "type": "discussions_and_forums_element",
+                  "title": "Best Natural Skincare Products",
+                  "url": "https://www.reddit.com/r/EuroSkincare/comments/1jq6nrz/best_natural_skincare_products/",
+                  "domain": "www.reddit.com",
+                  "source": "Reddit",
+                  "description": null,
+                  "timestamp": "2025-04-12 09:36:17 +00:00",
+                  "posts_count": 5
+                },
+                {
+                  "type": "discussions_and_forums_element",
+                  "title": "What are natural skin care products?",
+                  "url": "https://www.quora.com/What-are-natural-skin-care-products",
+                  "domain": "www.quora.com",
+                  "source": "Quora",
+                  "description": null,
+                  "timestamp": "2023-11-12 09:36:17 +00:00",
+                  "posts_count": 5
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "perspectives",
+              "rank_group": 1,
+              "rank_absolute": 14,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[27]/div[1]",
+              "title": "What people are saying",
+              "items": [
+                {
+                  "type": "perspectives_element",
+                  "title": "Why 'Natural' Doesn't Always Mean Safer For Skin Care Products",
+                  "description": null,
+                  "url": "https://www.youtube.com/watch?v=-SmyQb2kjuk",
+                  "domain": "www.youtube.com",
+                  "date": "3 weeks ago",
+                  "source": "TODAY",
+                  "timestamp": "2025-10-22 09:36:17 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "Homemade Natural Beauty Products That Actually Work!",
+                  "description": null,
+                  "url": "https://www.youtube.com/watch?v=RNJZQF1eurc",
+                  "domain": "www.youtube.com",
+                  "date": "1 month ago",
+                  "source": "5-Minute Crafts PLAY",
+                  "timestamp": "2025-10-12 09:36:17 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "do you love Nature too? 🌿\n\nWe believe Nature is the source of beauty, abundance, and healing for our skin and spirit.\n\nThat's why we work *with* Nature to craft seasonal potions for skin loving and beauty rituals 🌸 all organic and as local and earth-friendly as possible!\n\nWhat's one thing, being, or place in Nature that you love?\n.\n👉 send this to another nature loving fairy so they can discover our natural makeup too!\n.\n.\n.\n.\n.\n.\n#naturalmakeup #naturalskincare #herbal #indiebeautybrand #plantmagic #organicmakeup #plantgeeks #plantbasedmakeup  #naturalmakeupjourney #slowliving #naturemagic #naturalskincare #herbalbeauty #herbalist #ecobeauty #naturemagic #naturelovers",
+                  "description": null,
+                  "url": "https://www.instagram.com/reel/DOeaYI8EcAz/",
+                  "domain": "www.instagram.com",
+                  "date": "Sep 11, 2025",
+                  "source": "lunarootsmagick",
+                  "timestamp": "2025-09-11 00:00:00 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "🇯🇲 Natural Cosmetics from the river! Jamaica!",
+                  "description": null,
+                  "url": "https://www.youtube.com/shorts/0KMnDMZIwcQ",
+                  "domain": "www.youtube.com",
+                  "date": "1 month ago",
+                  "source": "JAMAICA WITH IRIE",
+                  "timestamp": "2025-10-12 09:36:17 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "How to Get the Most Natural-Looking Makeup Ever",
+                  "description": null,
+                  "url": "https://www.youtube.com/watch?v=WuSsUNpDHK0",
+                  "domain": "www.youtube.com",
+                  "date": "1 month ago",
+                  "source": "Allie Glines",
+                  "timestamp": "2025-10-12 09:36:17 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "Haul de cosmética Natural 🌱🤍",
+                  "description": null,
+                  "url": "https://www.youtube.com/shorts/nIW7-bTuwpY",
+                  "domain": "www.youtube.com",
+                  "date": "Sep 9, 2025",
+                  "source": "Floppy Osuna",
+                  "timestamp": "2025-09-09 00:00:00 +00:00"
+                },
+                {
+                  "type": "perspectives_element",
+                  "title": "5 Drugstore Products That Will Change Your Skin: All Natural and Inexpensive Skincare",
+                  "description": null,
+                  "url": "https://www.youtube.com/watch?v=0nelvcDAG-w",
+                  "domain": "www.youtube.com",
+                  "date": "Aug 24, 2025",
+                  "source": "Peaches Skin Care",
+                  "timestamp": "2025-08-24 00:00:00 +00:00"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "popular_products",
+              "rank_group": 1,
+              "rank_absolute": 15,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[2]/div[2]/div[1]/div[1]/div[29]/div[1]/div[1]/div[1]/g-card[1]",
+              "title": "Popular products",
+              "items": [
+                {
+                  "type": "popular_products_element",
+                  "title": "ILIA True Skin Serum Foundation",
+                  "description": "ILIA Beauty & more",
+                  "seller": "ILIA Beauty",
+                  "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTNZ_wEt9r-aDpHyC8pdhHkBeBuKoVyvh2slAT7UnOp5kCLoIctGGVt0_n3YbME-RUEedJr0sFx51OjzTLqpCtqySgup32dxoB861JEJQG5KyiUIQb7FCY-",
+                  "price": {
+                    "current": 54,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$54.00"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.4,
+                    "votes_count": 6600,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "ILIA The Base Face Milk",
+                  "description": "Ulta Beauty & more",
+                  "seller": "Ulta Beauty",
+                  "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQgO3f4LczYB9B_q6_uz9Y75KIKTo0XS-d6zMOV_WURvgcRHmbkUDqQQYfd2JKqAOd3VTICQdNCGlbTUyhUTO5AfPWGCJUp8tNrK1RSpBbC0v5AZVCdTDE5",
+                  "price": {
+                    "current": 58,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$58.00"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.7,
+                    "votes_count": 2300,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Kjaer Weis The Beautiful Tint",
+                  "description": "Kjaer Weis & more",
+                  "seller": "Kjaer Weis",
+                  "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR5zywSws7eJS2R9v68LSvSWC7oayAwxMOYNKX8f-gqdN6HlZCHCbhXgpgoP5BW0SQEfxXIxYoqNQ6g51SiINeelH2TncxhF_hXuMMwCx4NAkRdwgloZ_nlBaU",
+                  "price": {
+                    "current": 33.75,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$33.75"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.1,
+                    "votes_count": 151,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Deluxe Beauty Kit",
+                  "description": "MG Naturals",
+                  "seller": "MG Naturals",
+                  "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSe1u5RLeCWuh09UmVp2odISLG95C5FGQYuQ69f8dzT-0SvU6x77SpAnGMDriYTa_S3NORCQnxmkQpi5rQMJLv4cp6VTfSF_QSC0lbrndX0_p8LHfRku4i_",
+                  "price": {
+                    "current": 92.43,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$92.43"
+                  },
+                  "rating": null
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Ilia Color Block Lipstick",
+                  "description": "ILIA Beauty & more",
+                  "seller": "ILIA Beauty",
+                  "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS9em2-i83ZP_yjktUPMO1OID_tA4LAokUne-erTwEpFw8ylm9OUNDqv8xEAGan7TPCR1xPSiySys8XG4EVxGO0F2Dz3Mna9CHbxdVlVL6A4o6ur437d6-V9t4",
+                  "price": {
+                    "current": 28,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$28.00"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.5,
+                    "votes_count": 1800,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "ILIA Mini Eye Stylus Trio",
+                  "description": "ILIA Beauty & more",
+                  "seller": "ILIA Beauty",
+                  "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRFJateR_eapTgdediYKGl_z7zi1prDLBOyqQNybtk4YkrHPDQAiNaaIqxOmaMy-BQDeRNaJPk5G-0X1u6oPUByOMkd9mK2-E7qs-81jf6ltyR3hoPMV-gi",
+                  "price": {
+                    "current": 36,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$36.00"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.9,
+                    "votes_count": 26,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Lauren Brooke Botanical Colour Stick",
+                  "description": "Lauren Brooke Co. & more",
+                  "seller": "Lauren Brooke Co.",
+                  "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQUxKFBL2WiprjwCtCJZMPLtu1zw5SWoSRnECuDY_m_KaMR8AF6aasPb0up7AUQGr3F3pQ42RRmvXVluFyCxDO9JJpaRwtze280hRPh-Mx6iTzvl4OXMLrj",
+                  "price": {
+                    "current": 21.5,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$21.50"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.9,
+                    "votes_count": 49,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Bella Mari Natural Liquid Foundation",
+                  "description": "Nature's Brands & more",
+                  "seller": "Nature's Brands",
+                  "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQy30UpBuk_C0a4-UHElDgLgd0t60jkWR0tl_VSekIMaSrvVn1XX_3KKtwqMF0YKeKmie2waNmttAaYrpb4DYam9w9ZUyiawAhD3fKqXmVKhVXrjAeyRzqdPA",
+                  "price": {
+                    "current": 29.99,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$29.99"
+                  },
+                  "rating": null
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Inika Foundation Trial Set",
+                  "description": "The Choosy Chick & more",
+                  "seller": "The Choosy Chick",
+                  "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSuyb0IW4ykJ53ksFG_bep6LqNNWA35iq1qH1lpmh_ytYJ3fpZpNpGBTty-7W1pWmRMLMFh9WlG72OLChO_fV9v1e1zT4WU6VCXaWzwuO2Ksuj0RQ5J-Awp",
+                  "price": {
+                    "current": 14.4,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$14.40"
+                  },
+                  "rating": {
+                    "rating_type": "Max5",
+                    "value": 4.7,
+                    "votes_count": 266,
+                    "rating_max": 5
+                  }
+                },
+                {
+                  "type": "popular_products_element",
+                  "title": "Natural Makeup Bundle",
+                  "description": "Stone & Spear",
+                  "seller": "Stone & Spear",
+                  "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTmL5qV7cBgPaTMSyDJVv0A_3dxY-uY9yNz1rW_qqV8ZTsNsl6vYDjxJ924hMwb3gNUtmbZM3dusEwdftUZ83gdxkGwlUWW3YnwYbpgbs82dTk2GflYELyE",
+                  "price": {
+                    "current": 79,
+                    "regular": null,
+                    "max_value": null,
+                    "currency": "USD",
+                    "is_price_range": false,
+                    "displayed_price": "$79.00"
+                  },
+                  "rating": null
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "related_searches",
+              "rank_group": 1,
+              "rank_absolute": 16,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[12]/div[1]/div[3]/div[1]/div[3]/div[3]/div[1]/div[1]/div[1]/div[2]",
+              "items": [
+                "Natural cosmetics brands",
+                "Natural cosmetics products",
+                "Natural cosmetics reviews",
+                "Best natural cosmetics",
+                "Natural cosmetics list",
+                "Natural Cosmetics near me",
+                "Natural Cosmetics Woodland Park",
+                "All natural cosmetics"
+              ],
+              "rectangle": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

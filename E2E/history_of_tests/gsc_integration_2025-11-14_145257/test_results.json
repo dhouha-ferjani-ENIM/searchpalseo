@@ -1,0 +1,24 @@
+{
+    "test_id": "gsc_integration_2025-11-14_145257",
+    "test_type": "Google Search Console Integration E2E",
+    "status": "PASSED",
+    "duration_ms": 815.66,
+    "steps_completed": 9,
+    "total_steps": 9,
+    "timestamp": "2025-11-14T14:52:57+00:00",
+    "config": {
+        "tenant_id": "gsc-test-1763131976",
+        "website_url": "https://example.com",
+        "website_name": "Example.com Test Site",
+        "gsc_site_url": "https://example.com/",
+        "keywords_to_import": 10,
+        "date_range_days": 7
+    },
+    "statistics": {
+        "websites": 20,
+        "integrations": 1,
+        "keywords": 10,
+        "keyword_rankings": 20,
+        "sync_logs": 1
+    }
+}
