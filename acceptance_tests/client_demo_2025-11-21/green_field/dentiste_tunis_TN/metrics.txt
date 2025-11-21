@@ -1,0 +1,10 @@
+=== GREEN FIELD METRICS ===
+Record ID: 54
+Keyword: dentiste tunis
+Status: COMPLETE
+Word Count: 544
+Character Count: 4537
+Tokens Used: 1229
+Generation Time: 33 seconds
+Created: 2025-11-21 13:37:30
+Completed: 2025-11-21 13:38:03

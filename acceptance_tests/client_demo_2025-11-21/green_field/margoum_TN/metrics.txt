@@ -1,0 +1,10 @@
+=== GREEN FIELD METRICS ===
+Record ID: 57
+Keyword: margoum
+Status: COMPLETE
+Word Count: 449
+Character Count: 3369
+Tokens Used: 998
+Generation Time: 26 seconds
+Created: 2025-11-21 14:38:17
+Completed: 2025-11-21 14:38:43

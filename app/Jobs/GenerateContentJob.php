@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\GeneratedContent;
 use App\Models\TIPageBrief;
 use App\Services\ClaudeService;
+use App\Services\AIServiceFactory;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -31,7 +32,7 @@ class GenerateContentJob implements ShouldQueue
     /**
      * Execute the job.
      */
-    public function handle(ClaudeService $claude): void
+    public function handle(): void
     {
         Log::info('GenerateContentJob started', [
             'ti_job_id' => $this->tiJobId,
@@ -71,9 +72,12 @@ class GenerateContentJob implements ShouldQueue
                 'status' => 'GENERATING',
             ]);
 
+            // Get AI service based on configuration
+            $aiService = AIServiceFactory::make();
+
             // Generate content
             $startTime = microtime(true);
-            $result = $claude->generateArticle($pageBrief->toArray());
+            $result = $aiService->generateArticle($pageBrief->toArray());
             $generationTime = round(microtime(true) - $startTime, 2);
 
             // Update with generated content

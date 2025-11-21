@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 
 class ClaudeService
 {
-    protected string $apiKey;
+    protected ?string $apiKey;
     protected string $model;
     protected int $maxTokens;
     protected string $apiUrl = 'https://api.anthropic.com/v1/messages';
@@ -156,6 +156,131 @@ class ClaudeService
         $prompt .= "Meta Description: {$metaDescription}\n\n";
 
         $prompt .= "Now write the complete article in HTML format:";
+
+        return $prompt;
+    }
+
+    /**
+     * Optimize existing content with gap recommendations
+     *
+     * @param array $request ['original_content' => string, 'keyword' => string, 'recommendations' => array]
+     * @return array ['content' => string, 'word_count' => int, 'tokens_used' => int]
+     */
+    public function optimizeContent(array $request): array
+    {
+        $prompt = $this->buildOptimizationPrompt($request);
+
+        Log::info('Calling Claude API for content optimization', [
+            'model' => $this->model,
+            'keyword' => $request['keyword'] ?? 'unknown',
+            'recommendations_count' => count($request['recommendations'] ?? [])
+        ]);
+
+        $response = Http::withHeaders([
+            'x-api-key' => $this->apiKey,
+            'anthropic-version' => '2023-06-01',
+            'content-type' => 'application/json',
+        ])
+        ->timeout(120)
+        ->post($this->apiUrl, [
+            'model' => $this->model,
+            'max_tokens' => $this->maxTokens,
+            'messages' => [
+                [
+                    'role' => 'user',
+                    'content' => $prompt
+                ]
+            ]
+        ]);
+
+        if (!$response->successful()) {
+            Log::error('Claude API error during optimization', [
+                'status' => $response->status(),
+                'body' => $response->body()
+            ]);
+            throw new \Exception('Claude API optimization request failed: ' . $response->body());
+        }
+
+        $data = $response->json();
+
+        $content = $data['content'][0]['text'] ?? '';
+        $tokensUsed = $data['usage']['output_tokens'] ?? 0;
+        $wordCount = str_word_count(strip_tags($content));
+
+        Log::info('Claude API optimization response received', [
+            'word_count' => $wordCount,
+            'tokens_used' => $tokensUsed
+        ]);
+
+        return [
+            'content' => $content,
+            'word_count' => $wordCount,
+            'tokens_used' => $tokensUsed,
+        ];
+    }
+
+    /**
+     * Build optimization prompt from original content and recommendations
+     */
+    protected function buildOptimizationPrompt(array $request): string
+    {
+        $originalContent = $request['original_content'] ?? '';
+        $keyword = $request['keyword'] ?? 'the topic';
+        $recommendations = $request['recommendations'] ?? [];
+
+        $prompt = "You are an expert SEO content optimizer. Your task is to optimize existing content by adding missing topics while preserving ALL original content.\n\n";
+
+        $prompt .= "PRIMARY KEYWORD: {$keyword}\n\n";
+
+        $prompt .= "ORIGINAL CONTENT (HTML):\n";
+        $prompt .= "======================\n";
+        $prompt .= $originalContent . "\n";
+        $prompt .= "======================\n\n";
+
+        if (!empty($recommendations)) {
+            $prompt .= "MISSING TOPICS TO ADD:\n";
+            $prompt .= "Based on gap analysis, the following topics are missing and should be added:\n\n";
+
+            foreach ($recommendations as $index => $rec) {
+                $priority = $rec['priority'] ?? 'MEDIUM';
+                $suggestedH2 = $rec['suggested_h2'] ?? '';
+                $action = $rec['action'] ?? '';
+                $keywords = $rec['keywords'] ?? [];
+                $questions = $rec['questions_to_answer'] ?? [];
+                $estimatedWords = $rec['estimated_words'] ?? 200;
+
+                $prompt .= ($index + 1) . ". [{$priority} PRIORITY] {$suggestedH2}\n";
+                $prompt .= "   Action: {$action}\n";
+
+                if (!empty($keywords)) {
+                    $keywordList = implode(', ', array_slice($keywords, 0, 8));
+                    $prompt .= "   Keywords to include: {$keywordList}\n";
+                }
+
+                if (!empty($questions)) {
+                    $prompt .= "   Questions to answer:\n";
+                    foreach (array_slice($questions, 0, 3) as $q) {
+                        $prompt .= "      - {$q}\n";
+                    }
+                }
+
+                $prompt .= "   Estimated words: ~{$estimatedWords}\n\n";
+            }
+        }
+
+        $prompt .= "OPTIMIZATION REQUIREMENTS:\n";
+        $prompt .= "1. PRESERVE ALL ORIGINAL CONTENT - Do not remove or modify any existing text\n";
+        $prompt .= "2. Add new H2 sections for each missing topic using the suggested H2 headings\n";
+        $prompt .= "3. Insert new sections in logical places within the content structure\n";
+        $prompt .= "4. Use proper HTML formatting (h2, h3, p, ul, ol, strong, em)\n";
+        $prompt .= "5. Naturally incorporate the suggested keywords in new sections\n";
+        $prompt .= "6. Answer the questions provided for each topic\n";
+        $prompt .= "7. Match the writing style and tone of the original content\n";
+        $prompt .= "8. Ensure smooth transitions between original and new content\n";
+        $prompt .= "9. Keep new sections focused and concise (use estimated word counts as guidelines)\n";
+        $prompt .= "10. Return the COMPLETE HTML document with original content + new sections\n\n";
+
+        $prompt .= "Now optimize the content by adding the missing topics while preserving all original content. Return the complete HTML:";
 
         return $prompt;
     }

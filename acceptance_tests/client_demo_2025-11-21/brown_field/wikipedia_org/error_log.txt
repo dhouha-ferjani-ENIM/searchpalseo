@@ -1,0 +1,61 @@
+=== BROWN FIELD ACCEPTANCE TEST ERROR LOG ===
+Record ID: 51
+Laravel TI Job ID: acceptance-test-bf-1763718589
+TI Service Job ID: 92ad0754-047e-4d75-a5dc-ce1ea2bcd649
+URL: https://www.wikipedia.org
+Keyword: encyclopedia
+Final Status: FAILED
+Created At: 2025-11-21 09:49:49
+Updated At: 2025-11-21 09:52:33
+Execution Time: ~164 seconds (from job dispatch to failure)
+
+=== FAILURE DETAILS ===
+Error: Brown field analysis failed: TI Service status check failed: 500
+Location: BrownFieldAnalyzer.php:75
+Root Cause: TI Service returned HTTP 500 Internal Server Error
+
+=== EXECUTION TIMELINE ===
+09:49:49 - Record created in database (mode: optimize)
+09:49:50 - Job dispatched to queue
+09:52:01 - Queue worker picked up job
+09:52:01 - TI Service job created (ID: 92ad0754-047e-4d75-a5dc-ce1ea2bcd649)
+09:52:01 - Started polling TI Service for results (max 60 attempts, 5 second intervals)
+09:52:01 - Poll attempt 1: RUNNING
+09:52:07 - Poll attempt 2: RUNNING
+09:52:12 - Poll attempt 3: RUNNING
+09:52:17 - Poll attempt 4: RUNNING
+09:52:22 - Poll attempt 5: RUNNING
+09:52:33 - TI Service returned HTTP 500 error
+09:52:33 - Job marked as FAILED
+
+=== ERROR STACK TRACE ===
+Exception: Brown field analysis failed: TI Service status check failed: 500
+at BrownFieldAnalyzer.php:75
+
+Call Stack:
+#0 ContentProcessingJob.php:233: BrownFieldAnalyzer->analyze()
+#1 ContentProcessingJob.php:75: ContentProcessingJob->handleOptimization()
+#2 BoundMethod.php:36: ContentProcessingJob->handle()
+
+=== ROOT CAUSE ANALYSIS ===
+ISSUE: TI Service backend (Python) returns HTTP 500 Internal Server Error
+IMPACT: Brown Field workflow cannot complete
+AFFECTED COMPONENT: External TI Service dependency (not Laravel code)
+LARAVEL CODE STATUS: Working correctly - properly handles errors and marks job as FAILED
+EVIDENCE:
+  - Job successfully created and dispatched
+  - TI Service endpoint successfully called
+  - Job successfully created in TI Service (got job ID)
+  - Laravel correctly polls TI Service every 5 seconds
+  - Error handling works as expected (job marked as FAILED)
+
+=== CONCLUSION ===
+The Brown Field workflow in Laravel is functioning correctly. The failure is caused by
+an internal error in the external TI Service backend. The Laravel application properly:
+1. Creates optimization jobs
+2. Calls TI Service API
+3. Polls for results
+4. Handles errors gracefully
+5. Updates record status appropriately
+
+ACTION REQUIRED: Fix TI Service backend to handle Wikipedia URL analysis correctly.

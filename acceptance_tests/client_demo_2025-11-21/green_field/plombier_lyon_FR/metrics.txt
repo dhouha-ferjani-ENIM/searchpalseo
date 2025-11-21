@@ -1,0 +1,10 @@
+=== GREEN FIELD METRICS ===
+Record ID: 56
+Keyword: plombier lyon
+Status: COMPLETE
+Word Count: 566
+Character Count: 4354
+Tokens Used: 1235
+Generation Time: 29 seconds
+Created: 2025-11-21 14:08:42
+Completed: 2025-11-21 14:09:11

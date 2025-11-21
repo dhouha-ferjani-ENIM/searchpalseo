@@ -1,0 +1,14 @@
+=== GREEN FIELD CONTENT GENERATION METRICS ===
+Record ID: 52
+Laravel Job ID: acceptance-test-cosmetiques-1763720960
+TI Service Job ID: 019a7c8c-ab89-73a9-ab31-8d48579cfd21
+Page Brief ID: 4
+Primary Keyword: cosmetiques tunisie
+Locale: fr-TN (Tunisia)
+Status: COMPLETE
+Word Count: 499
+Character Count: 3840
+Tokens Used: 1135
+Generation Time: 27.99 seconds
+Created At: 2025-11-21 10:29:20
+Completed At: 2025-11-21 10:29:49

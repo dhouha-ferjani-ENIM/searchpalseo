@@ -1,0 +1,83 @@
+{
+    "test_run": "client_demo_2025-11-21",
+    "keyword": "margoum",
+    "locale": "fr-TN",
+    "timestamp": "2025-11-21T14:38:45",
+    "source_data": {
+        "page_brief": {
+            "id": 9,
+            "ti_job_id": "019a7c8c-ab89-73a9-ab31-8d48579cfd21",
+            "primary_keyword": "margoum",
+            "h1_suggestion": "Margoum : Guide Complet 2025",
+            "meta_title_suggestion": "Margoum : Guide Complet 2025",
+            "meta_description_suggestion": "Découvrez le guide complet de margoum"
+        }
+    },
+    "content_generation_trace": {
+        "html_structure": {
+            "h1_used": "Margoum : Guide Complet 2025",
+            "h1_matches_suggestion": true,
+            "h2_tags_generated": 6,
+            "h2_mapping": [
+                {
+                    "outline_item": "Histoire et Origines du Margoum",
+                    "actual_h2": "Histoire et Origines du Margoum",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Fabrication du Margoum",
+                    "actual_h2": "Fabrication du Margoum",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Choisir son Margoum en 2025",
+                    "actual_h2": "Choisir son Margoum en 2025",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Entretien du Margoum",
+                    "actual_h2": "Entretien du Margoum",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "L'Importance du Margoum dans la Culture Nord-africaine",
+                    "actual_h2": "L'Importance du Margoum dans la Culture Nord-africaine",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Conclusion",
+                    "actual_h2": "Conclusion",
+                    "tag": "<h2>"
+                }
+            ]
+        },
+        "seo_elements": {
+            "meta_title": "Margoum : Guide Complet 2025",
+            "title_matches_suggestion": true,
+            "meta_description": "Découvrez le guide complet de margoum",
+            "title_length": 28,
+            "description_length": 38
+        },
+        "keyword_integration": {
+            "primary_keyword": "margoum",
+            "exact_occurrences": 20,
+            "keyword_density_percent": 4.45,
+            "placement_quality": "overused"
+        }
+    },
+    "content_metrics": {
+        "record_id": 57,
+        "word_count": 449,
+        "character_count": 3369,
+        "tokens_used": 998,
+        "generation_time_seconds": 26
+    },
+    "verification": {
+        "strategy_followed": true,
+        "h1_match": true,
+        "title_match": true,
+        "outline_sections_created": 6,
+        "brief_to_content_match_score": 0.96,
+        "status": "VERIFIED"
+    }
+}

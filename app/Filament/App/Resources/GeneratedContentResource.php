@@ -37,15 +37,61 @@ class GeneratedContentResource extends Resource
             ->schema([
                 Forms\Components\Section::make('Content Details')
                     ->schema([
-                        Forms\Components\TextInput::make('title')
+                        Forms\Components\Radio::make('mode')
+                            ->label('Content Mode')
+                            ->options([
+                                'generate' => 'Generate New Content (GREENFIELD)',
+                                'optimize' => 'Optimize Existing Content (BROWNFIELD)',
+                            ])
+                            ->default('generate')
                             ->required()
-                            ->maxLength(255)
+                            ->live()
+                            ->helperText('Choose whether to generate new content or optimize existing content')
                             ->columnSpanFull(),
 
-                        Forms\Components\TextInput::make('slug')
+                        // BROWNFIELD specific fields
+                        Forms\Components\TextInput::make('source_value')
+                            ->label('Target URL')
+                            ->url()
+                            ->required(fn (Forms\Get $get) => $get('mode') === 'optimize')
+                            ->visible(fn (Forms\Get $get) => $get('mode') === 'optimize')
+                            ->helperText('URL of the existing page to analyze and optimize')
+                            ->columnSpanFull(),
+
+                        Forms\Components\TextInput::make('primary_keyword')
                             ->required()
                             ->maxLength(255)
-                            ->columnSpanFull(),
+                            ->helperText(fn (Forms\Get $get) => $get('mode') === 'optimize'
+                                ? 'Primary keyword for optimization analysis'
+                                : 'Primary keyword for content generation'),
+
+                        // GREENFIELD specific fields
+                        Forms\Components\Select::make('ti_job_id')
+                            ->label('TI Job (Optional)')
+                            ->relationship('tiJob', 'seed_text')
+                            ->searchable()
+                            ->nullable()
+                            ->visible(fn (Forms\Get $get) => $get('mode') === 'generate')
+                            ->helperText('Select the TI job this content is related to'),
+
+                        Forms\Components\Select::make('page_brief_id')
+                            ->label('Page Brief (Optional)')
+                            ->relationship('pageBrief', 'h1_suggestion')
+                            ->searchable()
+                            ->nullable()
+                            ->visible(fn (Forms\Get $get) => $get('mode') === 'generate')
+                            ->helperText('Select the page brief this content was generated from'),
+
+                        // Common fields
+                        Forms\Components\TextInput::make('title')
+                            ->maxLength(255)
+                            ->columnSpanFull()
+                            ->helperText('Will be auto-filled during processing if left empty'),
+
+                        Forms\Components\TextInput::make('slug')
+                            ->maxLength(255)
+                            ->columnSpanFull()
+                            ->helperText('Leave empty to auto-generate from title/keyword'),
 
                         Forms\Components\TextInput::make('meta_title')
                             ->maxLength(255)
@@ -55,26 +101,11 @@ class GeneratedContentResource extends Resource
                             ->rows(3)
                             ->columnSpanFull(),
 
-                        Forms\Components\TextInput::make('primary_keyword')
-                            ->required()
-                            ->maxLength(255),
-
-                        Forms\Components\Select::make('ti_job_id')
-                            ->label('TI Job (Optional)')
-                            ->relationship('tiJob', 'seed_text')
-                            ->searchable()
-                            ->nullable()
-                            ->helperText('Select the TI job this content is related to'),
-
-                        Forms\Components\Select::make('page_brief_id')
-                            ->label('Page Brief (Optional)')
-                            ->relationship('pageBrief', 'h1_suggestion')
-                            ->searchable()
-                            ->nullable()
-                            ->helperText('Select the page brief this content was generated from'),
-
                         Forms\Components\Hidden::make('status')
                             ->default('PENDING'),
+
+                        Forms\Components\Hidden::make('source_type')
+                            ->default(fn (Forms\Get $get) => $get('mode') === 'optimize' ? 'url' : 'page_brief'),
 
                         Forms\Components\TextInput::make('word_count')
                             ->numeric()
@@ -109,6 +140,22 @@ class GeneratedContentResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\BadgeColumn::make('mode')
+                    ->label('Mode')
+                    ->colors([
+                        'primary' => 'generate',
+                        'warning' => 'optimize',
+                    ])
+                    ->icons([
+                        'heroicon-o-sparkles' => 'generate',
+                        'heroicon-o-arrow-trending-up' => 'optimize',
+                    ])
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'generate' => 'Generate',
+                        'optimize' => 'Optimize',
+                        default => $state,
+                    }),
+
                 Tables\Columns\TextColumn::make('slug')
                     ->label('Slug')
                     ->searchable()
@@ -123,29 +170,69 @@ class GeneratedContentResource extends Resource
                     ->weight('medium')
                     ->tooltip(fn (GeneratedContent $record) => $record->title),
 
+                Tables\Columns\TextColumn::make('source')
+                    ->label('Source')
+                    ->formatStateUsing(function (GeneratedContent $record): string {
+                        if ($record->mode === 'optimize' && $record->source_value) {
+                            $url = parse_url($record->source_value);
+                            return ($url['host'] ?? '') . ($url['path'] ?? '');
+                        }
+                        return $record->primary_keyword ?? '—';
+                    })
+                    ->limit(35)
+                    ->tooltip(fn (GeneratedContent $record) =>
+                        $record->mode === 'optimize' ? $record->source_value : $record->primary_keyword
+                    )
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        return $query->where('source_value', 'like', "%{$search}%")
+                            ->orWhere('primary_keyword', 'like', "%{$search}%");
+                    }),
+
+                Tables\Columns\TextColumn::make('coverage')
+                    ->label('Coverage')
+                    ->formatStateUsing(fn (GeneratedContent $record): string =>
+                        $record->isOptimized() && $record->getCoverage() !== null
+                            ? number_format($record->getCoverage(), 1) . '%'
+                            : '—'
+                    )
+                    ->color(fn (GeneratedContent $record): string => match (true) {
+                        $record->getCoverage() === null => 'gray',
+                        $record->getCoverage() >= 70 => 'success',
+                        $record->getCoverage() >= 40 => 'warning',
+                        default => 'danger',
+                    })
+                    ->alignCenter()
+                    ->sortable(query: function (Builder $query, string $direction): Builder {
+                        return $query->orderByRaw("CAST(JSON_EXTRACT(ai_metadata, '$.coverage_percentage') AS DECIMAL(5,2)) {$direction}");
+                    })
+                    ->toggleable(),
+
                 Tables\Columns\TextColumn::make('primary_keyword')
-                    ->label('Primary Keyword')
+                    ->label('Keyword')
                     ->searchable()
                     ->limit(25)
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('tiJob.seed_text')
                     ->label('TI Job')
                     ->searchable()
                     ->limit(20)
                     ->tooltip(fn (GeneratedContent $record) => $record->tiJob?->seed_text)
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'secondary' => 'PENDING',
-                        'warning' => 'GENERATING',
+                        'info' => 'ANALYZING',
+                        'warning' => ['GENERATING', 'OPTIMIZING'],
                         'success' => 'COMPLETE',
                         'danger' => 'FAILED',
                     ])
                     ->icons([
                         'heroicon-o-clock' => 'PENDING',
+                        'heroicon-o-magnifying-glass' => 'ANALYZING',
                         'heroicon-o-arrow-path' => 'GENERATING',
+                        'heroicon-o-sparkles' => 'OPTIMIZING',
                         'heroicon-o-check-circle' => 'COMPLETE',
                         'heroicon-o-x-circle' => 'FAILED',
                     ]),
@@ -176,13 +263,50 @@ class GeneratedContentResource extends Resource
                     ->toggleable(),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('mode')
+                    ->label('Mode')
+                    ->options([
+                        'generate' => 'Generate (GREENFIELD)',
+                        'optimize' => 'Optimize (BROWNFIELD)',
+                    ])
+                    ->placeholder('All Modes'),
+
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
                         'PENDING' => 'Pending',
+                        'ANALYZING' => 'Analyzing',
                         'GENERATING' => 'Generating',
+                        'OPTIMIZING' => 'Optimizing',
                         'COMPLETE' => 'Complete',
                         'FAILED' => 'Failed',
                     ]),
+
+                Tables\Filters\Filter::make('coverage')
+                    ->label('Coverage (BROWNFIELD only)')
+                    ->form([
+                        Forms\Components\Select::make('coverage_range')
+                            ->label('Coverage Range')
+                            ->options([
+                                'low' => 'Low (< 40%)',
+                                'medium' => 'Medium (40-70%)',
+                                'high' => 'High (> 70%)',
+                            ])
+                            ->placeholder('All Coverages'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query->when(
+                            $data['coverage_range'],
+                            function (Builder $query, $range) {
+                                $query->where('mode', 'optimize');
+                                return match ($range) {
+                                    'low' => $query->whereRaw("CAST(JSON_EXTRACT(ai_metadata, '$.coverage_percentage') AS DECIMAL(5,2)) < 40"),
+                                    'medium' => $query->whereRaw("CAST(JSON_EXTRACT(ai_metadata, '$.coverage_percentage') AS DECIMAL(5,2)) BETWEEN 40 AND 70"),
+                                    'high' => $query->whereRaw("CAST(JSON_EXTRACT(ai_metadata, '$.coverage_percentage') AS DECIMAL(5,2)) > 70"),
+                                    default => $query,
+                                };
+                            }
+                        );
+                    }),
 
                 Tables\Filters\SelectFilter::make('ti_job_id')
                     ->label('TI Job')
@@ -210,6 +334,41 @@ class GeneratedContentResource extends Resource
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),
+
+                Tables\Actions\Action::make('optimize')
+                    ->label('Optimize')
+                    ->icon('heroicon-o-arrow-trending-up')
+                    ->color('warning')
+                    ->visible(fn (GeneratedContent $record) => $record->isGenerated())
+                    ->form([
+                        Forms\Components\TextInput::make('target_url')
+                            ->label('Target URL')
+                            ->url()
+                            ->required()
+                            ->helperText('URL of the page to analyze and optimize')
+                            ->columnSpanFull(),
+
+                        Forms\Components\TextInput::make('keyword')
+                            ->label('Primary Keyword')
+                            ->required()
+                            ->default(fn (GeneratedContent $record) => $record->primary_keyword)
+                            ->helperText('Keyword for optimization analysis'),
+                    ])
+                    ->action(function (GeneratedContent $record, array $data) {
+                        // Dispatch optimization job
+                        \App\Jobs\ContentProcessingJob::forOptimization(
+                            'manual-opt-' . time() . '-' . uniqid(),
+                            $data['target_url'],
+                            $data['keyword']
+                        )->dispatch();
+
+                        Notification::make()
+                            ->title('Optimization Started')
+                            ->body("Analyzing '{$data['target_url']}' for optimization opportunities")
+                            ->success()
+                            ->icon('heroicon-o-arrow-trending-up')
+                            ->send();
+                    }),
 
                 Tables\Actions\Action::make('preview')
                     ->label('Preview')
@@ -385,8 +544,22 @@ class GeneratedContentResource extends Resource
             ->schema([
                 Infolists\Components\Section::make('Content Overview')
                     ->schema([
-                        Infolists\Components\Grid::make(3)
+                        Infolists\Components\Grid::make(4)
                             ->schema([
+                                Infolists\Components\TextEntry::make('mode')
+                                    ->label('Mode')
+                                    ->badge()
+                                    ->color(fn (string $state): string => match ($state) {
+                                        'generate' => 'primary',
+                                        'optimize' => 'warning',
+                                        default => 'gray',
+                                    })
+                                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                                        'generate' => 'Generate',
+                                        'optimize' => 'Optimize',
+                                        default => $state,
+                                    }),
+
                                 Infolists\Components\TextEntry::make('slug')
                                     ->label('Slug')
                                     ->copyable(),
@@ -395,14 +568,25 @@ class GeneratedContentResource extends Resource
                                     ->badge()
                                     ->color(fn (string $state): string => match ($state) {
                                         'PENDING' => 'secondary',
+                                        'ANALYZING' => 'info',
                                         'GENERATING' => 'warning',
+                                        'OPTIMIZING' => 'warning',
                                         'COMPLETE' => 'success',
                                         'FAILED' => 'danger',
+                                        default => 'gray',
                                     }),
 
                                 Infolists\Components\TextEntry::make('primary_keyword')
                                     ->label('Primary Keyword'),
                             ]),
+
+                        Infolists\Components\TextEntry::make('source_value')
+                            ->label('Source URL')
+                            ->visible(fn (GeneratedContent $record) => $record->isOptimized() && $record->source_value)
+                            ->url(fn (GeneratedContent $record) => $record->source_value)
+                            ->openUrlInNewTab()
+                            ->copyable()
+                            ->columnSpanFull(),
 
                         Infolists\Components\TextEntry::make('title')
                             ->label('Title')
@@ -465,6 +649,126 @@ class GeneratedContentResource extends Resource
                     ])
                     ->collapsible()
                     ->collapsed(false),
+
+                Infolists\Components\Section::make('Brown Field Analysis')
+                    ->description('Content gap analysis and optimization metrics')
+                    ->schema([
+                        Infolists\Components\Grid::make(3)
+                            ->schema([
+                                Infolists\Components\TextEntry::make('coverage')
+                                    ->label('Coverage')
+                                    ->formatStateUsing(fn (GeneratedContent $record): string =>
+                                        $record->getCoverage() !== null
+                                            ? number_format($record->getCoverage(), 1) . '%'
+                                            : '—'
+                                    )
+                                    ->color(fn (GeneratedContent $record): string => match (true) {
+                                        $record->getCoverage() === null => 'gray',
+                                        $record->getCoverage() >= 70 => 'success',
+                                        $record->getCoverage() >= 40 => 'warning',
+                                        default => 'danger',
+                                    })
+                                    ->icon(fn (GeneratedContent $record): string => match (true) {
+                                        $record->getCoverage() === null => 'heroicon-o-question-mark-circle',
+                                        $record->getCoverage() >= 70 => 'heroicon-o-check-circle',
+                                        $record->getCoverage() >= 40 => 'heroicon-o-exclamation-circle',
+                                        default => 'heroicon-o-x-circle',
+                                    })
+                                    ->weight('bold')
+                                    ->size('lg'),
+
+                                Infolists\Components\TextEntry::make('clusters_present')
+                                    ->label('Topics Covered')
+                                    ->formatStateUsing(fn (GeneratedContent $record): string =>
+                                        count($record->getClustersPresent() ?? []) . ' topics'
+                                    )
+                                    ->icon('heroicon-o-check-badge')
+                                    ->color('success'),
+
+                                Infolists\Components\TextEntry::make('clusters_missing')
+                                    ->label('Topics Missing')
+                                    ->formatStateUsing(fn (GeneratedContent $record): string =>
+                                        count($record->getGaps() ?? []) . ' topics'
+                                    )
+                                    ->icon('heroicon-o-exclamation-triangle')
+                                    ->color('warning'),
+                            ]),
+                    ])
+                    ->visible(fn (GeneratedContent $record) => $record->isOptimized() && $record->hasOptimizationData())
+                    ->collapsible(),
+
+                Infolists\Components\Section::make('Optimization Recommendations')
+                    ->description('AI-generated recommendations for missing topics')
+                    ->schema([
+                        Infolists\Components\RepeatableEntry::make('recommendations')
+                            ->label('')
+                            ->schema([
+                                Infolists\Components\Grid::make(2)
+                                    ->schema([
+                                        Infolists\Components\TextEntry::make('priority')
+                                            ->badge()
+                                            ->color(fn (string $state): string => match ($state) {
+                                                'HIGH' => 'danger',
+                                                'MEDIUM' => 'warning',
+                                                'LOW' => 'info',
+                                                default => 'gray',
+                                            }),
+
+                                        Infolists\Components\TextEntry::make('estimated_words')
+                                            ->label('Est. Words')
+                                            ->formatStateUsing(fn ($state) => "~{$state} words")
+                                            ->icon('heroicon-o-document-text'),
+                                    ]),
+
+                                Infolists\Components\TextEntry::make('suggested_h2')
+                                    ->label('Suggested H2')
+                                    ->weight('bold')
+                                    ->copyable()
+                                    ->columnSpanFull(),
+
+                                Infolists\Components\TextEntry::make('action')
+                                    ->label('Action')
+                                    ->columnSpanFull(),
+
+                                Infolists\Components\TextEntry::make('keywords')
+                                    ->label('Keywords to Include')
+                                    ->formatStateUsing(fn (array $state): string => implode(', ', array_slice($state, 0, 10)))
+                                    ->columnSpanFull(),
+
+                                Infolists\Components\TextEntry::make('questions_to_answer')
+                                    ->label('Questions to Answer')
+                                    ->formatStateUsing(fn (array $state): string => '• ' . implode("\n• ", $state))
+                                    ->html()
+                                    ->columnSpanFull(),
+                            ])
+                            ->columnSpanFull(),
+                    ])
+                    ->visible(fn (GeneratedContent $record) =>
+                        $record->isOptimized() &&
+                        $record->hasOptimizationData() &&
+                        !empty($record->getRecommendations())
+                    )
+                    ->collapsible()
+                    ->collapsed(false),
+
+                Infolists\Components\Section::make('Content Comparison')
+                    ->description('Original vs Optimized Content')
+                    ->schema([
+                        Infolists\Components\TextEntry::make('original_content')
+                            ->label('Original Content Preview')
+                            ->html()
+                            ->formatStateUsing(fn ($state) => $state ? substr(strip_tags($state), 0, 500) . '...' : 'No original content')
+                            ->columnSpanFull(),
+
+                        Infolists\Components\TextEntry::make('content')
+                            ->label('Optimized Content Preview')
+                            ->html()
+                            ->formatStateUsing(fn ($state) => $state ? substr(strip_tags($state), 0, 500) . '...' : 'Not yet optimized')
+                            ->columnSpanFull(),
+                    ])
+                    ->visible(fn (GeneratedContent $record) => $record->isOptimized() && $record->original_content)
+                    ->collapsible()
+                    ->collapsed(true),
 
                 Infolists\Components\Section::make('Error Details')
                     ->schema([

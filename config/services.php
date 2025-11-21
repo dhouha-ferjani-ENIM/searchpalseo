@@ -52,12 +52,19 @@ return [
 
     'openai' => [
         'api_key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_MODEL', 'gpt-4-turbo-preview'),
+        'max_tokens' => env('OPENAI_MAX_TOKENS', 4096),
+        'temperature' => env('OPENAI_TEMPERATURE', 0.7),
     ],
 
     'anthropic' => [
         'api_key' => env('ANTHROPIC_API_KEY'),
         'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-4-20250514'),
         'max_tokens' => env('ANTHROPIC_MAX_TOKENS', 4096),
+    ],
+
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'claude'), // Options: claude, openai (default to claude for safety)
     ],
 
 ];

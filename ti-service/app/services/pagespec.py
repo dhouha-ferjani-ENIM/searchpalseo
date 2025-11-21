@@ -91,6 +91,17 @@ class PageSpecGenerator:
 
         return h1
 
+    def _generate_h2(self, primary_query: str) -> str:
+        """Generate a single H2 heading from a query"""
+        # Convert query to H2 format
+        h2 = primary_query.title()
+
+        # Add context if not a question
+        if '?' not in primary_query and len(primary_query.split()) < 5:
+            h2 = f"Understanding {h2}"
+
+        return h2
+
     def _generate_h2_suggestions(self, queries: List[str]) -> List[str]:
         """Generate H2 headings from top queries"""
         h2_list = []
@@ -217,3 +228,135 @@ class PageSpecGenerator:
         }
 
         return schema_map.get(intent_type, 'Article')
+
+    def generate_optimization_recommendations(
+        self,
+        clusters: List[Dict],
+        user_analysis: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        """
+        Generate content optimization recommendations for BROWNFIELD mode
+
+        Args:
+            clusters: List of topic clusters
+            user_analysis: Analysis of user's existing content vs clusters
+
+        Returns:
+            List of prioritized recommendations
+        """
+        logger.info(f"Generating optimization recommendations...")
+
+        recommendations = []
+
+        # Get prioritized missing cluster IDs
+        missing_cluster_ids = user_analysis.get('recommendations_priority', [])
+
+        if not missing_cluster_ids:
+            logger.warning("No missing clusters to recommend")
+            return []
+
+        for cluster_id in missing_cluster_ids:
+            if cluster_id >= len(clusters):
+                logger.warning(f"Invalid cluster_id {cluster_id}, skipping")
+                continue
+
+            cluster = clusters[cluster_id]
+            recommendation = self._generate_recommendation_for_cluster(cluster)
+            recommendations.append(recommendation)
+
+        logger.info(f"Generated {len(recommendations)} recommendations")
+
+        return recommendations
+
+    def _generate_recommendation_for_cluster(self, cluster: Dict) -> Dict[str, Any]:
+        """Generate a single optimization recommendation for a cluster"""
+        primary_query = cluster['representative_query']
+        cluster_size = cluster['size']
+        intent_type = cluster.get('intent_type', 'informational')
+        content_type = cluster.get('content_type', 'supporting')
+
+        # Determine priority level
+        priority = self._determine_priority_level(cluster_size, content_type)
+
+        # Generate actionable recommendation
+        action = self._generate_action_text(primary_query, content_type, intent_type)
+
+        # Generate suggested H2
+        suggested_h2 = self._generate_h2(primary_query)
+
+        # Estimate word count
+        estimated_words = self._estimate_word_count(cluster_size, intent_type)
+
+        # Get related keywords
+        keywords = cluster['queries'][:15]  # Top 15 keywords
+
+        # Get questions to answer
+        questions = self._extract_questions(cluster['queries'])
+
+        return {
+            'cluster_id': cluster['cluster_id'],
+            'priority': priority,
+            'action': action,
+            'suggested_h2': suggested_h2,
+            'keywords': keywords,
+            'estimated_words': estimated_words,
+            'intent_type': intent_type,
+            'content_type': content_type,
+            'questions_to_answer': questions,
+            'justification': self._generate_justification(cluster_size, content_type)
+        }
+
+    def _determine_priority_level(self, cluster_size: int, content_type: str) -> str:
+        """Determine priority level for a recommendation"""
+        # Pillar content is always high priority
+        if content_type == 'pillar':
+            return 'HIGH'
+
+        # Large clusters are high priority
+        if cluster_size > 15:
+            return 'HIGH'
+
+        # Medium clusters
+        if cluster_size > 8:
+            return 'MEDIUM'
+
+        # Small clusters
+        return 'LOW'
+
+    def _generate_action_text(
+        self,
+        primary_query: str,
+        content_type: str,
+        intent_type: str
+    ) -> str:
+        """Generate actionable recommendation text"""
+        action_templates = {
+            'pillar': f"Add comprehensive pillar content about {primary_query}",
+            'cluster': f"Add detailed section about {primary_query}",
+            'supporting': f"Add supporting content about {primary_query}"
+        }
+
+        action = action_templates.get(content_type, f"Add section about {primary_query}")
+
+        # Add intent-specific guidance
+        if intent_type == 'commercial':
+            action += " (include product comparisons and reviews)"
+        elif intent_type == 'transactional':
+            action += " (include clear CTAs and step-by-step instructions)"
+        elif intent_type == 'informational':
+            action += " (provide comprehensive explanations)"
+
+        return action
+
+    def _generate_justification(self, cluster_size: int, content_type: str) -> str:
+        """Generate justification for recommendation"""
+        if content_type == 'pillar':
+            return f"Core topic with {cluster_size} related queries. Competitors likely cover this extensively."
+
+        if cluster_size > 15:
+            return f"High-demand topic with {cluster_size} related queries. Critical for comprehensive coverage."
+
+        if cluster_size > 8:
+            return f"Moderate-demand topic with {cluster_size} queries. Important for competitive positioning."
+
+        return f"Supporting topic with {cluster_size} queries. Helps establish topical authority."

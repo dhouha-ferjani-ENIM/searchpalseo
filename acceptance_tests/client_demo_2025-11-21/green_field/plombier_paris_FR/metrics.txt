@@ -1,0 +1,12 @@
+=== GREEN FIELD CONTENT GENERATION METRICS ===
+Record ID: 49
+TI Job ID: acceptance-test-gf-1763718124
+Page Brief ID: 3
+Primary Keyword: plombier paris
+Status: COMPLETE
+Word Count: 541
+Character Count: 4071
+Tokens Used: 1119
+Generation Time: 33.66 seconds
+Created At: 2025-11-21 09:42:04
+Completed At: 2025-11-21 09:42:40

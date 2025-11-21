@@ -1,0 +1,30 @@
+{
+  "decision_points": [
+    {
+      "condition": "mode == 'generate'",
+      "action": "handleGeneration()",
+      "data_source": "page_brief_id",
+      "ai_service": "Claude/OpenAI",
+      "output": "new SEO content"
+    },
+    {
+      "condition": "mode == 'optimize'",
+      "action": "handleOptimization()",
+      "data_source": "source_url",
+      "ai_service": "Claude/OpenAI",
+      "output": "optimized existing content"
+    }
+  ],
+  "ai_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "model": "claude-3-sonnet-20240229",
+    "content_style": "SEO-optimized, natural language, comprehensive"
+  },
+  "quality_gates": [
+    "word_count >= 500",
+    "content_length >= 2000 characters",
+    "keyword_integration_score >= 0.8",
+    "semantic_coverage >= 15 clusters"
+  ]
+}

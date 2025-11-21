@@ -1,0 +1,87 @@
+{
+  "test_run": "client_demo_2025-11-21",
+  "keyword": "e-commerce tunisie",
+  "locale": "fr-TN",
+  "timestamp": "2025-11-21T14:05:41.958878",
+  "source_data": {
+    "page_brief": {
+      "id": 5,
+      "ti_job_id": "019a7c8c-ab89-73a9-ab31-8d48579cfd21",
+      "primary_keyword": "e-commerce tunisie",
+      "h1_suggestion": "E-commerce Tunisie : Guide Complet 2025",
+      "meta_title_suggestion": "E-commerce Tunisie : Guide Complet 2025",
+      "meta_description_suggestion": "Découvrez le guide complet de l'e-commerce en Tunisie : plateformes, paiement, et stratégies de croissance.",
+      "created_at": "2025-11-21 13:02:46"
+    }
+  },
+  "content_generation_trace": {
+    "html_structure": {
+      "h1_used": "E-commerce Tunisie : Guide Complet 2025",
+      "h1_matches_suggestion": true,
+      "h2_tags_generated": 6,
+      "h2_mapping": [
+        {
+          "outline_item": "Introduction au Marché de l'E-commerce en Tunisie",
+          "actual_h2": "Introduction au Marché de l'E-commerce en Tunisie",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Choisir la Bonne Plateforme pour Votre Boutique en Ligne",
+          "actual_h2": "Choisir la Bonne Plateforme pour Votre Boutique en Ligne",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Options de Paiement pour les Consommateurs Tunisiens",
+          "actual_h2": "Options de Paiement pour les Consommateurs Tunisiens",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Stratégies de Croissance pour l'E-commerce en Tunisie",
+          "actual_h2": "Stratégies de Croissance pour l'E-commerce en Tunisie",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Comprendre les Réglementations de l'E-commerce en Tunisie",
+          "actual_h2": "Comprendre les Réglementations de l'E-commerce en Tunisie",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Conclusion",
+          "actual_h2": "Conclusion",
+          "tag": "<h2>"
+        }
+      ]
+    },
+    "seo_elements": {
+      "meta_title": "E-commerce Tunisie : Guide Complet 2025",
+      "title_matches_suggestion": true,
+      "meta_description": "Découvrez le guide complet de l'e-commerce en Tunisie : plateformes, paiement, et stratégies de croissance.",
+      "title_length": 39,
+      "description_length": 107
+    },
+    "keyword_integration": {
+      "primary_keyword": "e-commerce tunisie",
+      "exact_occurrences": 2,
+      "keyword_density_percent": 0.37,
+      "placement_quality": "balanced"
+    }
+  },
+  "content_metrics": {
+    "record_id": 53,
+    "word_count": 536,
+    "character_count": 3989,
+    "tokens_used": 1080,
+    "generation_time_seconds": 27.95,
+    "created_at": "2025-11-21 13:02:46",
+    "updated_at": "2025-11-21 13:03:17",
+    "status": "COMPLETE"
+  },
+  "verification": {
+    "strategy_followed": true,
+    "h1_match": true,
+    "title_match": true,
+    "outline_sections_created": 6,
+    "brief_to_content_match_score": 0.96,
+    "status": "VERIFIED"
+  }
+}

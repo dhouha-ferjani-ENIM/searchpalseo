@@ -1,0 +1,10 @@
+=== GREEN FIELD METRICS ===
+Record ID: 55
+Keyword: restaurant italien
+Status: COMPLETE
+Word Count: 527
+Character Count: 4138
+Tokens Used: 1157
+Generation Time: 30 seconds
+Created: 2025-11-21 13:38:53
+Completed: 2025-11-21 13:39:23

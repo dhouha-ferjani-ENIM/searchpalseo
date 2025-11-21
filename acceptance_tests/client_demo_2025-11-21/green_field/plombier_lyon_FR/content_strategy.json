@@ -1,0 +1,78 @@
+{
+    "test_run": "client_demo_2025-11-21",
+    "keyword": "plombier lyon",
+    "locale": "fr-FR",
+    "timestamp": "2025-11-21T14:09:16",
+    "source_data": {
+        "page_brief": {
+            "id": 8,
+            "ti_job_id": "019a7c8c-ab89-73a9-ab31-8d48579cfd21",
+            "primary_keyword": "plombier lyon",
+            "h1_suggestion": "Plombier Lyon : Guide Complet 2025",
+            "meta_title_suggestion": "Plombier Lyon : Guide Complet 2025",
+            "meta_description_suggestion": "Découvrez le guide complet de plombier lyon"
+        }
+    },
+    "content_generation_trace": {
+        "html_structure": {
+            "h1_used": "Plombier Lyon : Guide Complet 2025",
+            "h1_matches_suggestion": true,
+            "h2_tags_generated": 5,
+            "h2_mapping": [
+                {
+                    "outline_item": "Comprendre les Services de Plomberie à Lyon",
+                    "actual_h2": "Comprendre les Services de Plomberie à Lyon",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Comment Choisir le Bon Plombier à Lyon",
+                    "actual_h2": "Comment Choisir le Bon Plombier à Lyon",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Les Tarifs des Plombiers à Lyon",
+                    "actual_h2": "Les Tarifs des Plombiers à Lyon",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Questions Fréquemment Posées",
+                    "actual_h2": "Questions Fréquemment Posées",
+                    "tag": "<h2>"
+                },
+                {
+                    "outline_item": "Pourquoi Choisir un Plombier Local à Lyon",
+                    "actual_h2": "Pourquoi Choisir un Plombier Local à Lyon",
+                    "tag": "<h2>"
+                }
+            ]
+        },
+        "seo_elements": {
+            "meta_title": "Plombier Lyon : Guide Complet 2025",
+            "title_matches_suggestion": true,
+            "meta_description": "Découvrez le guide complet de plombier lyon",
+            "title_length": 34,
+            "description_length": 44
+        },
+        "keyword_integration": {
+            "primary_keyword": "plombier lyon",
+            "exact_occurrences": 2,
+            "keyword_density_percent": 0.35,
+            "placement_quality": "balanced"
+        }
+    },
+    "content_metrics": {
+        "record_id": 56,
+        "word_count": 566,
+        "character_count": 4354,
+        "tokens_used": 1235,
+        "generation_time_seconds": 29
+    },
+    "verification": {
+        "strategy_followed": true,
+        "h1_match": true,
+        "title_match": true,
+        "outline_sections_created": 5,
+        "brief_to_content_match_score": 0.96,
+        "status": "VERIFIED"
+    }
+}

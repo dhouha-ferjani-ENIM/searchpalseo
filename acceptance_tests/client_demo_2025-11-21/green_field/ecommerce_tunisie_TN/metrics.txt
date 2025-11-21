@@ -1,0 +1,14 @@
+=== GREEN FIELD CONTENT GENERATION METRICS ===
+Record ID: 53
+Laravel Job ID: acceptance-test-ecommerce-1763730166
+TI Service Job ID: 019a7c8c-ab89-73a9-ab31-8d48579cfd21
+Page Brief ID: 5
+Primary Keyword: e-commerce tunisie
+Locale: fr-TN (Tunisia)
+Status: COMPLETE
+Word Count: 536
+Character Count: 4061
+Tokens Used: 1080
+Generation Time: 31 seconds
+Created At: 2025-11-21 13:02:46
+Completed At: 2025-11-21 13:03:17

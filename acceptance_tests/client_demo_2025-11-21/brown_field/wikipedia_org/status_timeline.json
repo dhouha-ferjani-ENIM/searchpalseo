@@ -1,0 +1,109 @@
+[
+    {
+        "timestamp": "2025-11-21 09:49:49",
+        "status": "PENDING",
+        "event": "Record created in database",
+        "details": {
+            "record_id": 51,
+            "ti_job_id": "acceptance-test-bf-1763718589",
+            "mode": "optimize",
+            "url": "https://www.wikipedia.org",
+            "keyword": "encyclopedia"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:49:50",
+        "status": "PENDING",
+        "event": "Job dispatched to queue",
+        "details": {
+            "job_class": "ContentProcessingJob",
+            "mode": "optimize"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:01",
+        "status": "ANALYZING",
+        "event": "Queue worker started processing job",
+        "details": {
+            "worker_action": "Job picked up from queue"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:01",
+        "status": "ANALYZING",
+        "event": "TI Service job created",
+        "details": {
+            "ti_service_job_id": "92ad0754-047e-4d75-a5dc-ce1ea2bcd649",
+            "endpoint": "http://localhost:8000/v1/jobs",
+            "mode": "BROWNFIELD"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:01",
+        "status": "ANALYZING",
+        "event": "Started polling TI Service",
+        "details": {
+            "max_attempts": 60,
+            "poll_interval": 5,
+            "attempt": 1,
+            "ti_service_status": "RUNNING"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:07",
+        "status": "ANALYZING",
+        "event": "TI Service polling",
+        "details": {
+            "attempt": 2,
+            "ti_service_status": "RUNNING"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:12",
+        "status": "ANALYZING",
+        "event": "TI Service polling",
+        "details": {
+            "attempt": 3,
+            "ti_service_status": "RUNNING"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:17",
+        "status": "ANALYZING",
+        "event": "TI Service polling",
+        "details": {
+            "attempt": 4,
+            "ti_service_status": "RUNNING"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:22",
+        "status": "ANALYZING",
+        "event": "TI Service polling",
+        "details": {
+            "attempt": 5,
+            "ti_service_status": "RUNNING"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:33",
+        "status": "FAILED",
+        "event": "TI Service returned error",
+        "details": {
+            "error": "TI Service status check failed: 500",
+            "http_status": 500,
+            "error_type": "Internal Server Error",
+            "location": "BrownFieldAnalyzer.php:75"
+        }
+    },
+    {
+        "timestamp": "2025-11-21 09:52:33",
+        "status": "FAILED",
+        "event": "Job marked as FAILED",
+        "details": {
+            "execution_time_seconds": 164,
+            "final_status": "FAILED",
+            "updated_at": "2025-11-21 09:52:33"
+        }
+    }
+]

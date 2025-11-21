@@ -1,0 +1,77 @@
+{
+  "test_run": "client_demo_2025-11-21",
+  "keyword": "plombier paris",
+  "locale": "fr-FR",
+  "timestamp": "2025-11-21T12:26:57.266511",
+  "source_data": {
+    "page_brief": {
+      "id": 3,
+      "ti_job_id": "019a7c8c-ab89-73a9-ab31-8d48579cfd21",
+      "primary_keyword": "plombier paris",
+      "h1_suggestion": "Plombier Paris : Tarifs et Services 24/7",
+      "meta_title_suggestion": "Plombier Paris : Tarifs et Services 24/7",
+      "meta_description_suggestion": "Découvrez notre guide complet sur plombier paris",
+      "created_at": "2025-11-18 13:36:41"
+    }
+  },
+  "content_generation_trace": {
+    "html_structure": {
+      "h1_used": "Plombier Paris : Tarifs et Services 24/7",
+      "h1_matches_suggestion": true,
+      "h2_tags_generated": 4,
+      "h2_mapping": [
+        {
+          "outline_item": "Tarifs Moyens des Plombiers Parisiens",
+          "actual_h2": "Tarifs Moyens des Plombiers Parisiens",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Services de Plomberie Disponibles",
+          "actual_h2": "Services de Plomberie Disponibles",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Comment Choisir Son Plombier à Paris",
+          "actual_h2": "Comment Choisir Son Plombier à Paris",
+          "tag": "<h2>"
+        },
+        {
+          "outline_item": "Prévention et Entretien",
+          "actual_h2": "Prévention et Entretien",
+          "tag": "<h2>"
+        }
+      ]
+    },
+    "seo_elements": {
+      "meta_title": "Plombier Paris : Tarifs et Services 24/7",
+      "title_matches_suggestion": true,
+      "meta_description": "Découvrez notre guide complet sur plombier paris",
+      "title_length": 40,
+      "description_length": 48
+    },
+    "keyword_integration": {
+      "primary_keyword": "plombier paris",
+      "exact_occurrences": 3,
+      "keyword_density_percent": 0.55,
+      "placement_quality": "balanced"
+    }
+  },
+  "content_metrics": {
+    "record_id": 49,
+    "word_count": 541,
+    "character_count": 3975,
+    "tokens_used": 1119,
+    "generation_time_seconds": 33.66,
+    "created_at": "2025-11-21 09:42:04",
+    "updated_at": "2025-11-21 09:42:40",
+    "status": "COMPLETE"
+  },
+  "verification": {
+    "strategy_followed": true,
+    "h1_match": true,
+    "title_match": true,
+    "outline_sections_created": 4,
+    "brief_to_content_match_score": 0.96,
+    "status": "VERIFIED"
+  }
+}
